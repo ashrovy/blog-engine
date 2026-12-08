@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial Blog Engine by Ron</title>
+<meta name="claude:search" content="Tutorial bergambar langkah demi langkah untuk memasang dan memakai skill Blog Engine by Ron (paket Dasar dan Pro) di Claude Code. Pembaca memilih paket dan jenis komputernya, lalu mengikuti langkah bernomor dengan ilustrasi, tombol salin perintah, dan centang progres. Bergaya buku panduan rakitan dengan warna biru kobalt dan kuning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: patient teacher for complete beginners
+   IDEA an illustrated assembly manual: big numbered steps, one drawing per step, a check box when done
+   PICTURE the "article machine" (topic in, article out) on the cover, then a small drawing beside every step
+   COLOUR white paper, cobalt #2547d0 bands, sky panels, sunflower #ffcf3f marks "click/type this"
+   TYPE Plus Jakarta Sans 800 + 400, JetBrains Mono for things to type
+   LAYOUT cover band with machine drawing; chooser bar; steps as text left, drawing right; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#151a2e,#eef1ff);--soft:light-dark(#4a5170,#b6bde0);--co:light-dark(#2547d0,#7f98ff);--sky:light-dark(#eaf0ff,#17214a);--line:light-dark(#d4dcf5,#2a376e);--sun:#ffcf3f;--term:#141826;--ok:light-dark(#1f8a4c,#5fd394);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:800;margin-top:22px}
+p{margin:10px 0}
+a{color:var(--co)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.cover{background:#2547d0;color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.cover p{font-size:19px;color:#e3e9ff;max-width:34em}
+.cover svg{width:100%;height:auto;display:block}
+.pill{display:inline-block;background:var(--sun);color:#151a2e;font-weight:800;border-radius:99px;padding:2px 12px;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--co);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-weight:600;font-size:15px;border:0;background:transparent;color:var(--co);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--co);color:var(--bg)}
+.seg button:focus-visible,.copy:focus-visible,.done:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.prog{font-weight:600;color:var(--soft);font-size:15px;margin-left:auto}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:600;background:var(--sky);color:var(--ink);padding:6px 12px;border-radius:99px}
+.step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;border-top:2px solid var(--line)}
+.step .num{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.step .num b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--co);color:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:800}
+.art{background:var(--sky);border-radius:18px;padding:16px}
+.art svg{width:100%;height:auto;display:block;color:var(--ink)}
+.art figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+figure{margin:0}
+.cmd{display:flex;align-items:stretch;background:var(--term);border-radius:12px;margin:10px 0;overflow:hidden}
+.cmd code{flex:1;font:500 15px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#f2f4ff;padding:12px 14px;overflow-wrap:anywhere}
+.cmd code::before{content:"› ";color:var(--sun)}
+.copy{flex:none;font:inherit;font-size:14px;font-weight:600;border:0;background:var(--sun);color:#151a2e;padding:0 14px;min-width:72px;min-height:44px;cursor:pointer}
+kbd,.k{font:500 14px "JetBrains Mono",monospace;background:var(--sky);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.note{border-left:5px solid var(--sun);background:var(--sky);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.warn{border-left-color:var(--warn)}
+ol.sub,ul.sub{padding-left:22px;margin:8px 0}
+ol.sub li,ul.sub li{margin:6px 0}
+.done{display:inline-flex;gap:10px;align-items:center;font:inherit;font-weight:600;font-size:15px;margin-top:14px;border:2px solid var(--ok);color:var(--ok);background:transparent;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.done[aria-pressed=true]{background:var(--ok);color:var(--bg)}
+.pro{display:inline-block;background:var(--sun);color:#151a2e;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;vertical-align:middle}
+body.is-dasar .onlypro{display:none}
+body.is-pro .onlydasar{display:none}
+body.is-mac .win,body.is-win .mac{display:none}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td code{font:500 14px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin-top:0}
+.dark{background:var(--sky)}
+footer{background:#2547d0;color:#e3e9ff;font-size:15px}
+footer a{color:#fff}
+.scroll{overflow-x:auto}
+@media(max-width:820px){.cover .wrap,.step{grid-template-columns:minmax(0,1fr)}.prog{margin-left:0;width:100%}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.belt{animation:roll 1.2s linear infinite}@keyframes roll{to{stroke-dashoffset:-24}}}
+</style>
+</head>
+<body class="is-dasar is-mac">
+
+<header class="band cover">
+ <div class="wrap">
+  <div>
+   <span class="pill">Panduan untuk pemula total</span>
+   <h1 style="margin-top:14px">Tutorial Blog Engine by Ron</h1>
+   <p>Kamu kasih topik, Claude riset dan menulis artikel blog yang siap tayang. Ikuti langkah di halaman ini dari atas ke bawah. Tidak perlu bisa coding. Setiap perintah tinggal kamu salin lalu tempel.</p>
+   <p style="font-size:16px">Waktu pemasangan pertama: sekitar 30–60 menit, cukup sekali. Setelah itu, membuat artikel cukup satu kalimat.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 560 340" role="img" aria-label="Mesin artikel: topik masuk di kiri, melewati riset, menulis, dan pemeriksaan, keluar sebagai artikel siap tayang di kanan">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcf3f"/></marker></defs>
+    <rect x="20" y="236" width="520" height="22" rx="11" fill="#1a37a8"/>
+    <line class="belt" x1="34" y1="247" x2="526" y2="247" stroke="#ffcf3f" stroke-width="4" stroke-dasharray="12 12"/>
+    <g transform="translate(26 150)"><rect width="78" height="84" rx="8" fill="#fff"/><rect x="12" y="16" width="54" height="7" rx="3" fill="#2547d0"/><rect x="12" y="32" width="40" height="6" rx="3" fill="#c9d4ff"/><rect x="12" y="46" width="48" height="6" rx="3" fill="#c9d4ff"/><text x="39" y="150" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Topik</text></g>
+    <g transform="translate(140 70)"><rect width="290" height="166" rx="18" fill="#fff"/><rect y="132" width="290" height="34" rx="0" fill="#dfe6ff"/><rect width="290" height="166" rx="18" fill="none" stroke="#1a37a8" stroke-width="3"/>
+     <g font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#151a2e" text-anchor="middle">
+      <circle cx="52" cy="62" r="30" fill="#eaf0ff"/><circle cx="48" cy="58" r="12" fill="none" stroke="#2547d0" stroke-width="4"/><line x1="57" y1="67" x2="67" y2="77" stroke="#2547d0" stroke-width="5" stroke-linecap="round"/><text x="52" y="118">Riset</text>
+      <circle cx="145" cy="62" r="30" fill="#eaf0ff"/><path d="M130 76l6-18 22-22 8 8-22 22z" fill="#ffcf3f" stroke="#151a2e" stroke-width="2"/><text x="145" y="118">Menulis</text>
+      <circle cx="238" cy="62" r="30" fill="#eaf0ff"/><path d="M224 62l10 10 20-22" fill="none" stroke="#1f8a4c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="118">Cek</text>
+     </g>
+     <line x1="86" y1="62" x2="110" y2="62" stroke="#2547d0" stroke-width="3" marker-end="url(#ar)"/><line x1="179" y1="62" x2="203" y2="62" stroke="#2547d0" stroke-width="3" marker-end="url(#ar)"/>
+     <text x="145" y="154" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#1a37a8" text-anchor="middle">dikerjakan Claude, kamu tinggal menunggu</text>
+    </g>
+    <g transform="translate(452 128)"><rect width="88" height="106" rx="8" fill="#fff"/><rect x="0" y="0" width="88" height="30" rx="8" fill="#ffcf3f"/><rect x="12" y="42" width="64" height="6" rx="3" fill="#2547d0"/><rect x="12" y="56" width="56" height="5" rx="2" fill="#c9d4ff"/><rect x="12" y="68" width="62" height="5" rx="2" fill="#c9d4ff"/><rect x="12" y="80" width="44" height="5" rx="2" fill="#c9d4ff"/><text x="44" y="172" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Artikel siap</text></g>
+    <line x1="106" y1="190" x2="136" y2="190" stroke="#ffcf3f" stroke-width="4" marker-end="url(#ar)"/><line x1="432" y1="190" x2="448" y2="190" stroke="#ffcf3f" stroke-width="4" marker-end="url(#ar)"/>
+    <text x="280" y="330" fill="#e3e9ff" font-size="14" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi alur kerja Blog Engine</text>
+   </svg>
+  </figure>
+ </div>
+</header>
+
+<div class="bar" role="region" aria-label="Pilihan paket dan komputer">
+ <div class="wrap">
+  <span style="font-weight:800;font-size:15px">Paket yang kamu beli:</span>
+  <span class="seg" id="segPkg"><button type="button" data-v="dasar" aria-pressed="true">Dasar</button><button type="button" data-v="pro" aria-pressed="false">Pro</button></span>
+  <span style="font-weight:800;font-size:15px">Komputermu:</span>
+  <span class="seg" id="segOs"><button type="button" data-v="mac" aria-pressed="true">Mac</button><button type="button" data-v="win" aria-pressed="false">Windows</button></span>
+  <span class="prog" id="prog">0 langkah selesai</span>
+ </div>
+</div>
+<nav class="toc" aria-label="Daftar isi">
+ <a href="#siapkan">Yang perlu disiapkan</a><a href="#terminal">Kenalan dengan Terminal</a><a href="#claude">Pasang Claude Code</a><a href="#python">Cek Python</a><a href="#plugin">Pasang plugin</a><a href="#skill">Pasang skill</a><a href="#izin">Pertanyaan izin</a><a href="#setup">Setup pertama</a><a href="#artikel">Artikel pertama</a><a href="#terbit">Terbitkan</a><a href="#pro" class="onlypro">Fitur Pro</a><a href="#harian">Pemakaian harian</a><a href="#masalah">Kalau ada masalah</a><a href="#kamus">Kamus istilah</a>
+</nav>
+
+<main>
+<section class="band" id="siapkan">
+ <div class="wrap">
+  <h2>Sebelum mulai, siapkan ini</h2>
+  <p>Centang dalam hati satu per satu. Kalau ada yang belum punya, siapkan dulu, karena semuanya akan ditanyakan saat setup.</p>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h3>Langganan Claude berbayar</h3><p>Paket Pro atau Max di claude.ai. Claude Code tidak bisa dipakai dengan akun gratis.</p></div>
+   <div class="card"><h3>Komputer Mac atau Windows</h3><p>Laptop biasa cukup, dengan koneksi internet. HP atau tablet tidak bisa.</p></div>
+   <div class="card"><h3>Alamat website / blog</h3><p>Misalnya <span class="k">https://namabisnismu.com</span>. Claude membaca website ini untuk mengenal bisnismu.</p></div>
+   <div class="card"><h3>Nomor WhatsApp atau link tujuan</h3><p>Ke mana pembaca diarahkan di akhir artikel (WhatsApp, form, halaman pendaftaran, atau email).</p></div>
+   <div class="card"><h3>2–6 keunggulan bisnismu</h3><p>Hal yang benar dan boleh disebut, misalnya "kelas maksimal 10 orang". Artikel hanya menyebut keunggulan yang kamu tulis di sini.</p></div>
+   <div class="card"><h3>File skill dari pembelian</h3><p>Folder <span class="k skn">blog-engine-by-ron</span> yang kamu terima setelah membeli (biasanya file .zip).</p></div>
+  </div>
+  <p class="note onlypro"><span class="pro">Pro</span> Untuk fitur Pro, siapkan juga akses admin WordPress-mu dan logo bisnis (file PNG). Notion dan Google Docs boleh disambungkan belakangan.</p>
+ </div>
+</section>
+
+<section class="band step" id="terminal">
+ <div>
+  <div class="num"><b>1</b><h2>Kenalan dengan Terminal</h2></div>
+  <p>Terminal adalah jendela tempat kamu mengetik perintah ke komputer. Kelihatannya seram, tapi di tutorial ini kamu hanya akan <b>menempel</b> perintah yang sudah disediakan, lalu menekan <kbd>Enter</kbd>.</p>
+  <div class="mac"><h3>Cara membuka di Mac</h3><ol class="sub"><li>Tekan <kbd>⌘ Command</kbd> + <kbd>Spasi</kbd>.</li><li>Ketik <b>Terminal</b>, lalu tekan <kbd>Enter</kbd>.</li></ol></div>
+  <div class="win"><h3>Cara membuka di Windows</h3><ol class="sub"><li>Klik tombol <b>Start</b> (logo Windows).</li><li>Ketik <b>PowerShell</b>, lalu klik <b>Windows PowerShell</b>.</li></ol></div>
+  <h3>Cara memakai perintah di halaman ini</h3>
+  <ol class="sub"><li>Klik tombol kuning <b>Salin</b> di samping perintah.</li><li>Klik di dalam jendela Terminal.</li><li>Tempel: <span class="mac"><kbd>⌘ Command</kbd> + <kbd>V</kbd></span><span class="win">klik kanan, atau <kbd>Ctrl</kbd> + <kbd>V</kbd></span>.</li><li>Tekan <kbd>Enter</kbd>, lalu tunggu sampai selesai.</li></ol>
+  <p class="note">Tanda <b>›</b> di depan perintah hanya penanda. Tombol Salin tidak ikut menyalinnya.</p>
+  <button class="done" type="button" data-step="terminal" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 250" role="img" aria-label="Jendela Terminal dengan satu perintah yang ditempel dan kursor berkedip">
+   <rect x="10" y="10" width="380" height="230" rx="14" fill="#141826"/><rect x="10" y="10" width="380" height="34" rx="14" fill="#262c42"/><rect x="10" y="30" width="380" height="14" fill="#262c42"/>
+   <circle cx="34" cy="27" r="6" fill="#ff5f57"/><circle cx="54" cy="27" r="6" fill="#febc2e"/><circle cx="74" cy="27" r="6" fill="#28c840"/>
+   <text x="200" y="32" fill="#9aa3c7" font-size="13" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Terminal</text>
+   <g font-family="JetBrains Mono,monospace" font-size="14"><text x="30" y="80" fill="#ffcf3f">›</text><text x="46" y="80" fill="#f2f4ff">perintah yang kamu tempel</text>
+   <rect x="30" y="94" width="10" height="18" fill="#f2f4ff"/><text x="30" y="150" fill="#7ee2a8">✓ selesai</text></g>
+   <rect x="232" y="176" width="140" height="46" rx="12" fill="#ffcf3f"/><text x="302" y="205" font-size="16" font-weight="800" text-anchor="middle" fill="#151a2e" font-family="Plus Jakarta Sans,sans-serif">Enter ⏎</text>
+  </svg>
+  <figcaption>Tempel perintah, tekan Enter, tunggu tulisan berhenti bergerak.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="claude">
+ <div>
+  <div class="num"><b>2</b><h2>Pasang Claude Code</h2></div>
+  <p>Claude Code adalah Claude yang bisa bekerja langsung di komputermu: membuka file, menjalankan riset, dan menyimpan artikel.</p>
+  <div class="win"><p class="note">Windows perlu <b>Git for Windows</b> lebih dulu. Unduh di <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a>, pasang dengan pilihan bawaan (klik Next terus sampai selesai).</p></div>
+  <h3>Tempel perintah ini di Terminal</h3>
+  <div class="mac"><div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy" type="button">Salin</button></div></div>
+  <div class="win"><div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button class="copy" type="button">Salin</button></div></div>
+  <p>Setelah selesai, <b>tutup Terminal lalu buka lagi</b>, kemudian jalankan Claude:</p>
+  <div class="cmd"><code>claude</code><button class="copy" type="button">Salin</button></div>
+  <p>Pertama kali, browser akan terbuka untuk login. Masuk dengan akun Claude berbayarmu, lalu kembali ke Terminal. Jalankan Claude Code dari folder <i>Home</i> (folder bawaan saat Terminal dibuka) supaya tidak salah tempat.</p>
+  <p class="note">Panduan resmi dan cara lain memasang: <a href="https://docs.claude.com/en/docs/claude-code/setup">docs.claude.com/en/docs/claude-code/setup</a>.</p>
+  <button class="done" type="button" data-step="claude" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 250" role="img" aria-label="Claude Code terbuka di Terminal, siap menerima ketikan">
+   <rect x="10" y="10" width="380" height="230" rx="14" fill="#141826"/><rect x="10" y="10" width="380" height="34" rx="14" fill="#262c42"/><rect x="10" y="30" width="380" height="14" fill="#262c42"/>
+   <circle cx="34" cy="27" r="6" fill="#ff5f57"/><circle cx="54" cy="27" r="6" fill="#febc2e"/><circle cx="74" cy="27" r="6" fill="#28c840"/>
+   <rect x="30" y="62" width="340" height="62" rx="10" fill="none" stroke="#d97757" stroke-width="2"/>
+   <text x="46" y="88" fill="#d97757" font-size="15" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">✻ Welcome to Claude Code</text>
+   <text x="46" y="110" fill="#9aa3c7" font-size="12" font-family="JetBrains Mono,monospace">sudah login, siap dipakai</text>
+   <rect x="30" y="150" width="340" height="44" rx="10" fill="none" stroke="#9aa3c7" stroke-width="1.5"/>
+   <text x="46" y="177" fill="#f2f4ff" font-size="14" font-family="JetBrains Mono,monospace">› ketik pesan di sini</text>
+   <text x="200" y="222" fill="#9aa3c7" font-size="12" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Kotak bawah = tempat kamu mengetik ke Claude</text>
+  </svg>
+  <figcaption>Ilustrasi. Tampilan asli bisa sedikit berbeda, tapi selalu ada kotak ketik di bawah.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="python">
+ <div>
+  <div class="num"><b>3</b><h2>Cek Python</h2></div>
+  <p>Skill ini memakai Python (program kecil yang sudah ada di banyak komputer). Cek dulu apakah sudah terpasang. Buka <b>jendela Terminal baru</b> (bukan di dalam Claude), lalu tempel:</p>
+  <div class="mac"><div class="cmd"><code>python3 --version</code><button class="copy" type="button">Salin</button></div>
+   <ul class="sub"><li>Muncul <b>Python 3.9</b> atau lebih baru → aman, lanjut ke langkah 4.</li><li>Muncul jendela "install command line developer tools" → klik <b>Install</b>, tunggu selesai, lalu cek lagi.</li></ul></div>
+  <div class="win"><div class="cmd"><code>python --version</code><button class="copy" type="button">Salin</button></div>
+   <ul class="sub"><li>Muncul <b>Python 3.9</b> atau lebih baru → aman.</li><li>Tidak muncul / membuka Microsoft Store → unduh dari <a href="https://www.python.org/downloads/">python.org/downloads</a>. Saat memasang, <b>centang "Add python.exe to PATH"</b> di layar pertama. Tutup dan buka lagi PowerShell, lalu cek lagi.</li></ul></div>
+  <button class="done" type="button" data-step="python" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 220" role="img" aria-label="Layar pemasang Python dengan kotak Add python.exe to PATH yang harus dicentang">
+   <rect x="20" y="16" width="360" height="190" rx="14" fill="#fff" stroke="#c9d4ff" stroke-width="2"/>
+   <text x="40" y="52" font-size="16" font-weight="800" fill="#151a2e" font-family="Plus Jakarta Sans,sans-serif">Install Python 3</text>
+   <rect x="40" y="70" width="200" height="40" rx="8" fill="#eaf0ff"/><text x="56" y="95" font-size="14" fill="#2547d0" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">→ Install Now</text>
+   <rect x="34" y="134" width="300" height="42" rx="10" fill="#fff4cc" stroke="#ffcf3f" stroke-width="3"/>
+   <rect x="46" y="146" width="18" height="18" rx="4" fill="#2547d0"/><path d="M50 155l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/>
+   <text x="74" y="161" font-size="14" fill="#151a2e" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Add python.exe to PATH</text>
+   <text x="200" y="198" font-size="12" fill="#4a5170" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Khusus Windows: centang dulu, baru klik Install Now</text>
+  </svg>
+  <figcaption>Kotak kuning adalah centang yang paling sering terlewat.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="plugin">
+ <div>
+  <div class="num"><b>4</b><h2>Pasang plugin claude-blog</h2></div>
+  <p>Blog Engine memakai "tim penulis" dari plugin gratis <b>claude-blog</b> (penulis artikel dan pemeriksa kualitas). Pasang sekali saja.</p>
+  <p>Di dalam Claude Code (setelah mengetik <span class="k">claude</span>), ketik perintah pertama ini lalu <kbd>Enter</kbd>:</p>
+  <div class="cmd"><code>/plugin marketplace add AgriciDaniel/claude-blog</code><button class="copy" type="button">Salin</button></div>
+  <p>Setelah selesai, ketik perintah kedua:</p>
+  <div class="cmd"><code>/plugin install claude-blog@agricidaniel-blog</code><button class="copy" type="button">Salin</button></div>
+  <p>Kalau muncul pilihan, pilih yang memasang untuk akunmu (user). Setelah itu <b>keluar dari Claude</b> (ketik <span class="k">/exit</span>) lalu jalankan <span class="k">claude</span> lagi.</p>
+  <p class="note">Perintah yang diawali garis miring <b>/</b> diketik di dalam Claude Code, bukan di Terminal biasa.</p>
+  <button class="done" type="button" data-step="plugin" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 230" role="img" aria-label="Blog Engine bekerja sama dengan plugin claude-blog: penulis dan pemeriksa">
+   <g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+   <rect x="140" y="20" width="120" height="70" rx="14" fill="#2547d0"/><text x="200" y="52" fill="#fff" font-size="15" font-weight="800">Blog Engine</text><text x="200" y="72" fill="#c9d4ff" font-size="12">pengatur kerja</text>
+   <line x1="170" y1="92" x2="110" y2="134" stroke="#2547d0" stroke-width="3"/><line x1="230" y1="92" x2="290" y2="134" stroke="#2547d0" stroke-width="3"/>
+   <rect x="30" y="136" width="160" height="70" rx="14" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="110" y="166" fill="#151a2e" font-size="14" font-weight="800">Penulis</text><text x="110" y="186" fill="#4a5170" font-size="12">dari claude-blog</text>
+   <rect x="210" y="136" width="160" height="70" rx="14" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="290" y="166" fill="#151a2e" font-size="14" font-weight="800">Pemeriksa</text><text x="290" y="186" fill="#4a5170" font-size="12">beri skor 0–100</text>
+   </g>
+  </svg>
+  <figcaption>Tanpa plugin ini, Blog Engine akan berhenti dan mengingatkanmu memasangnya.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="skill">
+ <div>
+  <div class="num"><b>5</b><h2>Pasang skill Blog Engine</h2></div>
+  <p>Skill harus berada di folder khusus bernama <span class="k">skills</span>. Ada dua cara. Pilih yang paling mudah buatmu.</p>
+  <h3>Cara paling mudah: minta Claude</h3>
+  <ol class="sub"><li>Ekstrak file .zip pembelian (klik dua kali di <span class="mac">Finder</span><span class="win">File Explorer, lalu "Extract All"</span>). Biarkan hasilnya di folder <b>Downloads</b>.</li><li>Di Claude Code, ketik kalimat ini (ubah lokasinya bila foldermu ada di tempat lain):</li></ol>
+  <div class="cmd"><code>Tolong pasang skill dari folder Downloads/<span class="skn">blog-engine-by-ron</span> ke folder skill Claude Code milikku (~/.claude/skills), lalu pastikan file SKILL.md ada di dalamnya.</code><button class="copy" type="button">Salin</button></div>
+  <p>Claude akan meminta izin untuk menyalin file. Pilih <b>Yes</b> (lihat langkah 6).</p>
+  <h3>Cara manual</h3>
+  <div class="mac"><ol class="sub"><li>Buka Finder, tekan <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>, ketik <span class="k">~/.claude/skills</span>, Enter. Kalau folder tidak ada, buka <span class="k">~/.claude</span> dan buat folder baru bernama <b>skills</b>.</li><li>Seret folder <span class="k skn">blog-engine-by-ron</span> ke dalamnya.</li></ol></div>
+  <div class="win"><ol class="sub"><li>Buka File Explorer, klik kolom alamat di atas, ketik <span class="k">%USERPROFILE%\.claude</span>, Enter. Buat folder baru bernama <b>skills</b> bila belum ada, lalu buka.</li><li>Seret folder <span class="k skn">blog-engine-by-ron</span> ke dalamnya.</li></ol></div>
+  <p class="note warn">Pastikan susunannya <b>skills → <span class="skn">blog-engine-by-ron</span> → SKILL.md</b>. Kesalahan paling sering: foldernya bertumpuk dua kali (skills → <span class="skn">blog-engine-by-ron</span> → <span class="skn">blog-engine-by-ron</span> → SKILL.md) sehingga skill tidak terbaca.</p>
+  <p>Terakhir, <b>keluar dari Claude</b> (<span class="k">/exit</span>) lalu jalankan <span class="k">claude</span> lagi supaya skill baru terbaca.</p>
+  <button class="done" type="button" data-step="skill" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 270" role="img" aria-label="Susunan folder yang benar: folder skills berisi folder blog engine yang langsung berisi SKILL.md">
+   <g font-family="Plus Jakarta Sans,sans-serif" font-size="14">
+   <path d="M30 40h50l10 10h90v40H30z" fill="#ffcf3f"/><text x="44" y="78" font-weight="800" fill="#151a2e">.claude</text>
+   <line x1="56" y1="92" x2="56" y2="128" stroke="#4a5170" stroke-width="2"/><line x1="56" y1="128" x2="80" y2="128" stroke="#4a5170" stroke-width="2"/>
+   <path d="M82 108h50l10 10h90v40H82z" fill="#ffcf3f"/><text x="96" y="146" font-weight="800" fill="#151a2e">skills</text>
+   <line x1="108" y1="160" x2="108" y2="196" stroke="#4a5170" stroke-width="2"/><line x1="108" y1="196" x2="132" y2="196" stroke="#4a5170" stroke-width="2"/>
+   <path d="M134 176h50l10 10h170v40H134z" fill="#2547d0"/><text x="148" y="214" font-weight="800" fill="#fff" class="skn">blog-engine-by-ron</text>
+   <line x1="160" y1="228" x2="160" y2="252" stroke="#4a5170" stroke-width="2"/><line x1="160" y1="252" x2="184" y2="252" stroke="#4a5170" stroke-width="2"/>
+   <rect x="186" y="238" width="86" height="28" rx="6" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="229" y="257" font-weight="700" fill="#151a2e" text-anchor="middle">SKILL.md</text>
+   <path d="M290 250l10 10 22-24" stroke="#1f8a4c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+  </svg>
+  <figcaption>Susunan yang benar: SKILL.md langsung berada di dalam folder skill.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="izin">
+ <div>
+  <div class="num"><b>6</b><h2>Jangan kaget dengan pertanyaan izin</h2></div>
+  <p>Saat bekerja, Claude sering bertanya dulu sebelum menjalankan sesuatu di komputermu: membuat folder, menjalankan riset, menyimpan file. Ini <b>normal dan aman</b>. Claude memang dirancang meminta izin.</p>
+  <ul class="sub"><li>Gunakan tombol panah <kbd>↑</kbd> <kbd>↓</kbd> untuk memilih, lalu <kbd>Enter</kbd>.</li><li>Pilih <b>Yes</b> untuk mengizinkan sekali.</li><li>Pilih pilihan <b>"Yes, and don't ask again …"</b> kalau perintah yang sama akan sering muncul (misalnya menjalankan script Blog Engine). Proses jadi lebih lancar.</li><li>Pilih <b>No</b> kalau kamu ragu, lalu tanyakan ke Claude: "itu untuk apa?"</li></ul>
+  <p class="note warn">Jangan pernah menempel password, API key, atau token ke kotak chat Claude. Blog Engine selalu memintamu menyimpannya sendiri di komputer (dijelaskan di bagian Pro).</p>
+  <button class="done" type="button" data-step="izin" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 240" role="img" aria-label="Contoh pertanyaan izin Claude Code dengan pilihan Yes, Yes and don't ask again, dan No">
+   <rect x="10" y="10" width="380" height="220" rx="14" fill="#141826"/>
+   <g font-family="JetBrains Mono,monospace" font-size="13">
+   <text x="30" y="44" fill="#f2f4ff">Claude ingin menjalankan:</text>
+   <text x="30" y="68" fill="#9aa3c7">python3 …/doctor.py --install</text>
+   <text x="30" y="102" fill="#f2f4ff">Lanjutkan?</text>
+   <rect x="24" y="114" width="300" height="26" rx="6" fill="#2547d0"/><text x="34" y="132" fill="#fff">› 1. Yes</text>
+   <text x="34" y="162" fill="#f2f4ff">  2. Yes, and don't ask again …</text>
+   <text x="34" y="190" fill="#f2f4ff">  3. No</text></g>
+   <text x="200" y="218" fill="#9aa3c7" font-size="12" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi; kata-katanya bisa sedikit berbeda</text>
+  </svg>
+  <figcaption>Pilih dengan panah, konfirmasi dengan Enter.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="setup">
+ <div>
+  <div class="num"><b>7</b><h2>Setup pertama: kenalkan bisnismu</h2></div>
+  <p>Di Claude Code, ketik:</p>
+  <div class="cmd"><code><span class="sk"></span> setup</code><button class="copy" type="button">Salin</button></div>
+  <p>Claude akan memandumu seperti wawancara. Kebanyakan sudah ia isi sendiri dari websitemu, kamu tinggal mengecek dan memilih. Urutannya kira-kira:</p>
+  <ol class="sub">
+   <li><b>Lokasi folder kerja.</b> Jawab saja "pakai bawaan". Semua artikelmu disimpan di folder <span class="k">BlogEngine</span>.</li>
+   <li><b>Alamat website.</b> Claude membaca website dan daftar artikelmu.</li>
+   <li><b>Bahasa & gaya.</b> Sapaan (kamu/Anda) dan seberapa santai bahasanya.</li>
+   <li><b>Tujuan pembaca (CTA)</b> dan <b>keunggulan</b>. Ketik nomor WhatsApp-mu sendiri. Hanya keunggulan yang kamu setujui yang boleh muncul di artikel.</li>
+   <li><b>Topik sensitif</b> (kesehatan, keuangan, hukum, pengasuhan anak). Bila bisnismu di bidang ini, artikel otomatis diberi catatan peringatan.</li>
+   <li><b>Gaya tulisan</b> dan <b>bank topik</b>: daftar 20–40 ide artikel. Tambah atau hapus sesukamu.</li>
+   <li><b>YouTube API key</b> (boleh dilewati). Tanpa key, Claude meriset dari forum.</li>
+   <li class="onlypro"><span class="pro">Pro</span> Logo & warna, sambungan WordPress, PDF, lalu (opsional) Notion dan Google Docs. Lihat bagian <a href="#pro">Fitur Pro</a>.</li>
+  </ol>
+  <p>Tidak ada jawaban yang permanen. Ketik <span class="k"><span class="sk"></span> setup</span> lagi kapan saja untuk mengubah satu bagian.</p>
+  <button class="done" type="button" data-step="setup" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 290" role="img" aria-label="Contoh percakapan setup: Claude menebak data dari website, kamu tinggal memilih">
+   <g font-family="Plus Jakarta Sans,sans-serif" font-size="13">
+   <rect x="16" y="16" width="300" height="62" rx="14" fill="#fff" stroke="#c9d4ff" stroke-width="2"/>
+   <text x="30" y="40" fill="#151a2e" font-weight="700">Claude:</text><text x="30" y="62" fill="#151a2e">Dari websitemu, sapaannya "kamu". Benar?</text>
+   <rect x="16" y="88" width="110" height="34" rx="10" fill="#ffcf3f"/><text x="71" y="110" text-anchor="middle" font-weight="800" fill="#151a2e">Ya, kamu</text>
+   <rect x="134" y="88" width="110" height="34" rx="10" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="189" y="110" text-anchor="middle" fill="#151a2e">Pakai Anda</text>
+   <rect x="16" y="144" width="320" height="62" rx="14" fill="#fff" stroke="#c9d4ff" stroke-width="2"/>
+   <text x="30" y="168" fill="#151a2e" font-weight="700">Claude:</text><text x="30" y="190" fill="#151a2e">Keunggulan apa saja yang boleh disebut?</text>
+   <rect x="84" y="220" width="300" height="52" rx="14" fill="#2547d0"/>
+   <text x="100" y="242" fill="#fff" font-weight="700">Kamu:</text><text x="100" y="262" fill="#fff">Kelas maks 10 orang, ada garansi ulang</text>
+   </g>
+  </svg>
+  <figcaption>Ilustrasi percakapan. Claude bertanya 3–4 hal sekaligus dengan pilihan siap klik.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="artikel">
+ <div>
+  <div class="num"><b>8</b><h2>Buat artikel pertamamu</h2></div>
+  <p>Pilih salah satu:</p>
+  <p><b>Topik dipilihkan otomatis</b> dari bank topik:</p>
+  <div class="cmd"><code><span class="sk"></span></code><button class="copy" type="button">Salin</button></div>
+  <p><b>Topik pilihanmu sendiri</b>:</p>
+  <div class="cmd"><code><span class="sk"></span> cara mengatasi gugup saat presentasi</code><button class="copy" type="button">Salin</button></div>
+  <p>Lalu biarkan Claude bekerja. Satu artikel butuh waktu, bisa setengah jam atau lebih, karena Claude benar-benar meriset: kata kunci Google, pertanyaan orang, komentar YouTube atau forum, sumber terpercaya, lalu menulis, diperiksa, dan diperbaiki. Sesekali lihat layarnya untuk menjawab pertanyaan izin.</p>
+  <p>Di akhir, Claude memberi <b>laporan</b>: judul, skor kualitas, dan lokasi file.</p>
+  <p class="note">Kalau topikmu ternyata sudah pernah kamu tulis, Claude tidak membuat artikel kembar. Ia akan menyarankan memperbarui artikel lama (mode <i>upgrade</i>) supaya Google tidak bingung.</p>
+  <button class="done" type="button" data-step="artikel" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 270" role="img" aria-label="Isi folder BlogEngine: folder articles berisi file artikel, file pratinjau WordPress, dan file isian">
+   <g font-family="Plus Jakarta Sans,sans-serif" font-size="13">
+   <path d="M20 20h56l10 10h110v40H20z" fill="#ffcf3f"/><text x="34" y="58" font-weight="800" fill="#151a2e">BlogEngine</text>
+   <line x1="46" y1="72" x2="46" y2="110" stroke="#4a5170" stroke-width="2"/><line x1="46" y1="110" x2="70" y2="110" stroke="#4a5170" stroke-width="2"/>
+   <path d="M72 90h50l10 10h80v40H72z" fill="#ffcf3f"/><text x="86" y="128" font-weight="800" fill="#151a2e">articles</text>
+   <line x1="98" y1="142" x2="98" y2="246" stroke="#4a5170" stroke-width="2"/>
+   <g fill="#151a2e"><line x1="98" y1="166" x2="118" y2="166" stroke="#4a5170" stroke-width="2"/><rect x="120" y="152" width="262" height="28" rx="6" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="132" y="171">Judul Artikel.md</text><text x="372" y="171" text-anchor="end" fill="#4a5170">naskah</text>
+   <line x1="98" y1="206" x2="118" y2="206" stroke="#4a5170" stroke-width="2"/><rect x="120" y="192" width="262" height="28" rx="6" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="132" y="211">….wordpress.html</text><text x="372" y="211" text-anchor="end" fill="#2547d0" font-weight="700">buka ini</text>
+   <line x1="98" y1="246" x2="118" y2="246" stroke="#4a5170" stroke-width="2"/><rect x="120" y="232" width="262" height="28" rx="6" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="132" y="251">….wordpress.md</text><text x="372" y="251" text-anchor="end" fill="#4a5170">isian SEO</text></g>
+   </g>
+  </svg>
+  <figcaption>Hasil setiap artikel: naskah, halaman pratinjau dengan tombol salin, dan daftar isian.</figcaption>
+ </figure>
+</section>
+
+<section class="band step" id="terbit">
+ <div>
+  <div class="num"><b>9</b><h2>Terbitkan artikel</h2></div>
+  <div class="onlypro"><p class="note"><span class="pro">Pro</span> Bila WordPress sudah tersambung, artikel <b>sudah otomatis masuk ke WordPress sebagai Draft</b> lengkap dengan gambar dan kolom SEO. Kamu tinggal: buka WordPress → <b>Posts</b> → buka draft-nya → <b>Preview</b> → cek → klik <b>Publish</b>. Link edit-nya ada di laporan Claude. Cara manual di bawah tetap bisa dipakai bila belum tersambung.</p></div>
+  <h3>Cara salin-tempel ke WordPress</h3>
+  <ol class="sub">
+   <li>Buka folder <span class="k">BlogEngine/articles</span>, klik dua kali file <b>….wordpress.html</b>. Halaman pratinjau terbuka di browser.</li>
+   <li>Klik tombol <b>Salin artikel</b>.</li>
+   <li>Di WordPress: <b>Posts → Add New Post</b>. Isi judul, lalu klik area isi dan tempel (<span class="mac">⌘</span><span class="win">Ctrl</span> + V).</li>
+   <li>Buka file <b>….wordpress.md</b> (atau minta Claude menampilkannya). Salin isian slug, kategori, ringkasan, dan kolom SEO (Yoast/Rank Math) ke tempatnya masing-masing.</li>
+   <li><b>Save draft → Preview → Publish.</b></li>
+  </ol>
+  <p>Bukan pengguna WordPress? Salin isi file <b>.md</b> ke CMS-mu tanpa bagian paling atas (di antara dua garis <span class="k">---</span>).</p>
+  <h3>Setelah tayang, satu kebiasaan penting</h3>
+  <div class="cmd"><code><span class="sk"></span> refresh</code><button class="copy" type="button">Salin</button></div>
+  <p>Perintah ini memperbarui daftar artikelmu, supaya artikel berikutnya bisa menautkan ke artikel ini dan tidak menulis topik yang sama.</p>
+  <button class="done" type="button" data-step="terbit" aria-pressed="false">Tandai selesai</button>
+ </div>
+ <figure class="art">
+  <svg viewBox="0 0 400 270" role="img" aria-label="Dari halaman pratinjau, tombol Salin artikel ditekan, lalu ditempel ke editor WordPress">
+   <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2547d0"/></marker></defs>
+   <g font-family="Plus Jakarta Sans,sans-serif" font-size="12">
+   <rect x="12" y="20" width="170" height="210" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><rect x="12" y="20" width="170" height="24" rx="12" fill="#dfe6ff"/>
+   <text x="24" y="37" fill="#4a5170">pratinjau</text>
+   <rect x="26" y="56" width="140" height="10" rx="4" fill="#2547d0"/><rect x="26" y="74" width="120" height="6" rx="3" fill="#c9d4ff"/><rect x="26" y="86" width="132" height="6" rx="3" fill="#c9d4ff"/><rect x="26" y="98" width="100" height="6" rx="3" fill="#c9d4ff"/>
+   <rect x="26" y="176" width="120" height="36" rx="10" fill="#ffcf3f"/><text x="86" y="199" text-anchor="middle" font-weight="800" fill="#151a2e">Salin artikel</text>
+   <line x1="186" y1="194" x2="218" y2="194" stroke="#2547d0" stroke-width="3" marker-end="url(#ar2)"/>
+   <rect x="222" y="20" width="166" height="210" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><rect x="222" y="20" width="166" height="24" rx="12" fill="#1d2327"/>
+   <text x="234" y="37" fill="#fff">WordPress</text>
+   <text x="236" y="70" fill="#151a2e" font-weight="800" font-size="13">Judul artikel</text>
+   <rect x="236" y="84" width="138" height="120" rx="8" fill="#eaf0ff" stroke="#2547d0" stroke-dasharray="5 4" stroke-width="2"/>
+   <text x="305" y="148" text-anchor="middle" fill="#2547d0" font-weight="700">tempel di sini</text>
+   <rect x="306" y="210" width="68" height="14" rx="4" fill="#2271b1"/><text x="340" y="221" text-anchor="middle" fill="#fff" font-size="10">Publish</text>
+   </g>
+  </svg>
+  <figcaption>Salin dari pratinjau, tempel di editor WordPress.</figcaption>
+ </figure>
+</section>
+
+<section class="band dark onlypro" id="pro">
+ <div class="wrap">
+  <h2><span class="pro" style="font-size:16px">Pro</span> Fitur tambahan paket Pro</h2>
+  <p>Semua fitur ini disiapkan lewat <span class="k">/blog-pro-engine-by-ron setup</span>. Kamu cukup bilang ke Claude, misalnya "sambungkan WordPress-ku, pandu aku langkah demi langkah". Ringkasannya:</p>
+  <figure class="art" style="background:var(--bg);margin:18px 0">
+   <svg viewBox="0 0 760 220" role="img" aria-label="Satu artikel dari Blog Engine Pro dikirim ke empat tujuan: WordPress sebagai draft, PDF cheatsheet, halaman Notion, dan Google Doc">
+    <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+    <rect x="300" y="12" width="160" height="62" rx="14" fill="#2547d0"/><text x="380" y="40" fill="#fff" font-size="18" font-weight="800">1 artikel</text><text x="380" y="60" fill="#c9d4ff" font-size="14">+ gambar berlisensi</text>
+    <g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M340 76C250 110 120 110 95 140" marker-end="url(#ar3)"/><path d="M365 76C330 110 300 120 285 140" marker-end="url(#ar3)"/><path d="M395 76C430 110 460 120 475 140" marker-end="url(#ar3)"/><path d="M420 76C510 110 640 110 665 140" marker-end="url(#ar3)"/></g>
+    <g font-size="17" font-weight="800" fill="#151a2e">
+    <rect x="20" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="95" y="172">WordPress</text><text x="95" y="192" font-size="14" font-weight="400" fill="#4a5170">masuk sebagai Draft</text>
+    <rect x="210" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="285" y="172">PDF cheatsheet</text><text x="285" y="192" font-size="14" font-weight="400" fill="#4a5170">tombol unduh di artikel</text>
+    <rect x="400" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="475" y="172">Notion</text><text x="475" y="192" font-size="14" font-weight="400" fill="#4a5170">opsional</text>
+    <rect x="590" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="665" y="172">Google Docs</text><text x="665" y="192" font-size="14" font-weight="400" fill="#4a5170">opsional</text></g>
+    </g>
+   </svg>
+  </figure>
+  <div class="grid2">
+   <div class="card"><h3>Kirim otomatis ke WordPress</h3><ol class="sub"><li>WordPress → <b>Users → Profile</b> → bagian <b>Application Passwords</b> → nama <i>Blog Engine</i> → <b>Add New</b>. Salin password yang muncul.</li><li>Simpan di komputer (bukan di chat). Tempel di Terminal biasa, ganti isi tanda kutip dengan milikmu:</li></ol>
+    <div class="mac"><div class="cmd"><code>echo 'export WP_USERNAME="username-wordpress"' &gt;&gt; ~/.zshrc &amp;&amp; echo 'export WP_APP_PASSWORD="xxxx xxxx xxxx xxxx xxxx xxxx"' &gt;&gt; ~/.zshrc</code><button class="copy" type="button">Salin</button></div></div>
+    <div class="win"><div class="cmd"><code>setx WP_USERNAME "username-wordpress"; setx WP_APP_PASSWORD "xxxx xxxx xxxx xxxx xxxx xxxx"</code><button class="copy" type="button">Salin</button></div></div>
+    <p>Tutup dan buka lagi Terminal, jalankan <span class="k">claude</span>, lalu tes dengan <span class="k">/blog-pro-engine-by-ron wp-check</span>. Artikel selalu masuk sebagai <b>Draft</b>, tidak langsung tayang, kecuali kamu sendiri mengubahnya.</p>
+    <p>Pakai Yoast atau Rank Math? Pasang plugin kecil <b>Blog Engine SEO Bridge</b> (file .zip di folder skill: <i>wordpress-plugin</i>) lewat <b>Plugins → Add New → Upload Plugin</b>, supaya kolom SEO ikut terisi.</p></div>
+   <div class="card"><h3>Gambar otomatis</h3><p>Setiap artikel diberi gambar utama dan gambar di beberapa subjudul, dari foto gratis berlisensi (dengan kredit) atau cover bergaya brand. Taruh logomu di <span class="k">BlogEngine/assets/logo.png</span>.</p><p>Opsional, supaya pilihan foto lebih banyak: buat key gratis di <a href="https://www.pexels.com/api/">Pexels</a> dan <a href="https://pixabay.com/api/docs/">Pixabay</a>, simpan dengan cara yang sama seperti password WordPress di atas, dengan nama <span class="k">PEXELS_API_KEY</span> dan <span class="k">PIXABAY_API_KEY</span>.</p><p>Foto tim atau kegiatanmu sendiri? Taruh di <span class="k">BlogEngine/photos</span>, lalu minta Claude membuatkan daftar keterangannya.</p></div>
+   <div class="card"><h3>PDF cheatsheet / workbook</h3><p>Ringkasan artikel 1–4 halaman berlogo dan berwarna brand-mu, untuk dibagikan ke pembaca. Pilih cara membagikannya saat setup:</p><ul class="sub"><li><b>Tombol unduh</b> langsung di artikel.</li><li><b>Minta lewat WhatsApp</b>, cocok untuk mengumpulkan calon pelanggan.</li><li><b>Manual</b>, untuk dipasang di form atau email.</li></ul></div>
+   <div class="card"><h3>Notion & Google Docs</h3><p>Tiap artikel bisa ikut tersimpan sebagai halaman Notion (dengan status review) atau Google Doc (untuk dikomentari tim). Keduanya opsional dan butuh penyambungan sekali.</p><p>Minta Claude: <i>"Hubungkan Blog Engine ke Notion, pandu aku langkah demi langkah"</i> atau <i>"… ke Google Docs …"</i>. Panduan lengkapnya ada di folder skill: <span class="k">references/notion-guide.md</span> dan <span class="k">references/gdocs-guide.md</span>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="harian">
+ <div class="wrap">
+  <h2>Pemakaian sehari-hari</h2>
+  <p>Setelah semua terpasang, cukup buka Terminal → ketik <span class="k">claude</span> → pakai perintah di bawah. Simpan tabel ini.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Mau apa</th><th>Ketik di Claude Code</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Mau apa">Buat 1 artikel, topik otomatis</td><td data-l="Ketik"><code class="sk"></code></td></tr>
+    <tr><td data-l="Mau apa">Buat artikel topik tertentu</td><td data-l="Ketik"><code><span class="sk"></span> topik kamu</code></td></tr>
+    <tr><td data-l="Mau apa">Perbarui artikel lama</td><td data-l="Ketik"><code><span class="sk"></span> upgrade https://websitemu.com/slug-artikel</code></td></tr>
+    <tr><td data-l="Mau apa">Setelah artikel tayang</td><td data-l="Ketik"><code><span class="sk"></span> refresh</code></td></tr>
+    <tr><td data-l="Mau apa">Cek semua sudah siap</td><td data-l="Ketik"><code><span class="sk"></span> doctor</code></td></tr>
+    <tr><td data-l="Mau apa">Ubah pengaturan</td><td data-l="Ketik"><code><span class="sk"></span> setup</code></td></tr>
+    <tr class="onlypro"><td data-l="Mau apa"><span class="pro">Pro</span> Tes sambungan WordPress</td><td data-l="Ketik"><code>/blog-pro-engine-by-ron wp-check</code></td></tr>
+    <tr class="onlypro"><td data-l="Mau apa"><span class="pro">Pro</span> Kirim ulang artikel ke WordPress</td><td data-l="Ketik"><code>/blog-pro-engine-by-ron push nama-file.md</code></td></tr>
+    <tr class="onlypro"><td data-l="Mau apa"><span class="pro">Pro</span> Terapkan draft upgrade ke artikel asli</td><td data-l="Ketik"><code>/blog-pro-engine-by-ron apply-upgrade nama-file.md</code></td></tr>
+    <tr class="onlypro"><td data-l="Mau apa"><span class="pro">Pro</span> Tes Notion / Google Docs</td><td data-l="Ketik"><code>/blog-pro-engine-by-ron notion-check</code> · <code>/blog-pro-engine-by-ron gdocs-check</code></td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">Tidak hafal perintahnya? Tidak apa. Kamu boleh menulis dengan bahasa biasa, misalnya: <i>"Pakai Blog Engine, buatkan artikel tentang tips menabung untuk pasangan muda."</i></p>
+  <p class="note onlydasar">Paket Dasar menghasilkan artikel siap tempel. Gambar, PDF, kirim otomatis ke WordPress, Notion, dan Google Docs ada di paket <b>Pro</b>.</p>
+ </div>
+</section>
+
+<section class="band dark" id="masalah">
+ <div class="wrap">
+  <h2>Kalau ada masalah</h2>
+  <p>Langkah pertama untuk masalah apa pun: ketik <span class="k"><span class="sk"></span> doctor</span>. Claude memeriksa semuanya dan menjelaskan cara memperbaiki yang belum beres.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Yang terjadi</th><th>Artinya</th><th>Yang perlu dilakukan</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Yang terjadi">Perintah <span class="sk"></span> tidak dikenal</td><td data-l="Artinya">Skill belum terbaca</td><td data-l="Lakukan">Cek susunan folder di langkah 5, lalu keluar (<span class="k">/exit</span>) dan buka lagi Claude.</td></tr>
+    <tr><td data-l="Yang terjadi">"claude-blog belum terpasang"</td><td data-l="Artinya">Plugin langkah 4 belum ada</td><td data-l="Lakukan">Jalankan dua perintah di langkah 4, lalu buka ulang Claude.</td></tr>
+    <tr><td data-l="Yang terjadi">"command not found: claude"</td><td data-l="Artinya">Terminal belum mengenal Claude</td><td data-l="Lakukan">Tutup Terminal, buka lagi. Masih gagal: ulangi langkah 2.</td></tr>
+    <tr><td data-l="Yang terjadi">"python not found"</td><td data-l="Artinya">Python belum ada</td><td data-l="Lakukan">Ulangi langkah 3.</td></tr>
+    <tr><td data-l="Yang terjadi">Claude bilang artikel "GAGAL cek"</td><td data-l="Artinya">Pemeriksa menemukan kesalahan (normal)</td><td data-l="Lakukan">Biarkan. Claude memperbaikinya sendiri, maksimal 3 kali, lalu melapor.</td></tr>
+    <tr><td data-l="Yang terjadi">Artikel menolak menyebut harga/promo</td><td data-l="Artinya">Sengaja, demi kejujuran</td><td data-l="Lakukan">Bila bisnismu memang butuh, minta Claude saat setup: "izinkan menyebut harga".</td></tr>
+    <tr><td data-l="Yang terjadi">Terlalu sering ditanya izin</td><td data-l="Artinya">Pengaman bawaan Claude</td><td data-l="Lakukan">Pilih "Yes, and don't ask again" untuk perintah Blog Engine yang berulang.</td></tr>
+    <tr class="onlypro"><td data-l="Yang terjadi"><span class="pro">Pro</span> WordPress 401</td><td data-l="Artinya">Login ditolak</td><td data-l="Lakukan">Cek username & application password, buka Terminal baru. Panduan: <span class="k">references/wordpress-guide.md</span>.</td></tr>
+    <tr class="onlypro"><td data-l="Yang terjadi"><span class="pro">Pro</span> Notion 404</td><td data-l="Artinya">Halaman belum dibagikan ke integrasi</td><td data-l="Lakukan">Buka halaman di Notion → ··· → Connections → tambahkan Blog Engine.</td></tr>
+   </tbody>
+  </table></div>
+  <p>Masih bingung? Tanyakan langsung ke Claude dengan kata-katamu sendiri, misalnya <i>"Blog Engine-ku error begini: … apa artinya?"</i>. Sertakan tangkapan layar atau salinan pesan errornya.</p>
+ </div>
+</section>
+
+<section class="band" id="kamus">
+ <div class="wrap">
+  <h2>Kamus istilah</h2>
+  <div class="grid2">
+   <div class="card"><h3>Terminal</h3><p>Jendela untuk mengetik perintah ke komputer. Di Windows bernama PowerShell.</p></div>
+   <div class="card"><h3>Claude Code</h3><p>Claude yang bisa bekerja di komputermu. Dibuka dengan mengetik <span class="k">claude</span> di Terminal.</p></div>
+   <div class="card"><h3>Skill</h3><p>Paket "keahlian" untuk Claude. Blog Engine adalah skill.</p></div>
+   <div class="card"><h3>Plugin</h3><p>Tambahan untuk Claude Code. Blog Engine butuh plugin claude-blog.</p></div>
+   <div class="card"><h3>Folder kerja (BlogEngine)</h3><p>Tempat semua pengaturan dan artikelmu disimpan. Jangan dihapus.</p></div>
+   <div class="card"><h3>Bank topik</h3><p>Daftar ide artikel. Claude mengambil topik dari sini bila kamu tidak menyebut topik.</p></div>
+   <div class="card"><h3>CTA</h3><p>Ajakan di akhir artikel, misalnya "konsultasi gratis via WhatsApp".</p></div>
+   <div class="card"><h3>Slug</h3><p>Bagian akhir alamat artikel, misalnya <span class="k">cara-mengatasi-gugup</span>.</p></div>
+   <div class="card"><h3>Draft</h3><p>Artikel yang tersimpan di WordPress tapi belum tayang. Aman untuk dicek dulu.</p></div>
+   <div class="card"><h3>Upgrade</h3><p>Memperbarui artikel lama alih-alih menulis artikel baru dengan topik sama.</p></div>
+   <div class="card"><h3>API key / token</h3><p>Semacam kunci rahasia untuk layanan lain. Simpan sendiri, jangan ditempel di chat.</p></div>
+   <div class="card"><h3>Skor review</h3><p>Nilai 0–100 dari pemeriksa kualitas. Artikel di bawah batas akan direvisi otomatis.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>Blog Engine by Ron</b>. Selamat menulis! Artikel dari Blog Engine sudah diriset dan diperiksa, tapi tetap baca sekali sebelum menekan Publish: kamu yang paling kenal bisnismu.</p>
+  <p>Tampilan Claude Code di gambar adalah ilustrasi dan bisa sedikit berbeda dengan versi terbaru.</p>
+ </div>
+</footer>
+
+<script>
+{
+const body=document.body;
+const KEY="be-tutorial";
+let st={pkg:"dasar",os:/Win/i.test(navigator.platform||navigator.userAgent)?"win":"mac",done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");st=Object.assign(st,s);st.done=st.done||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const apply=()=>{
+ body.classList.remove("is-dasar","is-pro","is-mac","is-win");body.classList.add("is-"+st.pkg,"is-"+st.os);
+ const sk=st.pkg==="pro"?"/blog-pro-engine-by-ron":"/blog-engine-by-ron";
+ document.querySelectorAll(".sk").forEach(e=>{e.textContent=sk});
+ document.querySelectorAll(".skn").forEach(e=>{e.textContent=sk.slice(1)});
+ for(const [id,v] of [["segPkg",st.pkg],["segOs",st.os]])
+  document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+ let n=0;document.querySelectorAll(".done").forEach(b=>{const on=!!st.done[b.dataset.step];if(on)n++;b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ Selesai":"Tandai selesai"});
+ const total=document.querySelectorAll(".done").length;
+ document.getElementById("prog").textContent=n+" dari "+total+" langkah selesai";
+};
+document.getElementById("segPkg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.pkg=b.dataset.v;save();apply()}});
+document.getElementById("segOs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.os=b.dataset.v;save();apply()}});
+document.addEventListener("click",e=>{
+ const d=e.target.closest(".done");
+ if(d){st.done[d.dataset.step]=!st.done[d.dataset.step];save();apply();return}
+ const c=e.target.closest(".copy");
+ if(c){const t=c.previousElementSibling.textContent.trim();
+  const ok=()=>{c.textContent="Tersalin";setTimeout(()=>{c.textContent="Salin"},1600)};
+  try{navigator.clipboard.writeText(t).then(ok,()=>{c.textContent="Pilih manual"})}catch(err){c.textContent="Pilih manual"}}
+});
+apply();
+}
+</script>
+</body>
+</html>
