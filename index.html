@@ -3,126 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://www.ashrovy.com/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <title>Tutorial Blog Engine by Ron</title>
-<meta name="claude:search" content="Tutorial bergambar langkah demi langkah untuk memasang dan memakai skill Blog Engine by Ron (paket Dasar dan Pro) di Claude Code. Pembaca memilih paket dan jenis komputernya, lalu mengikuti langkah bernomor dengan ilustrasi, tombol salin perintah, dan centang progres. Bergaya buku panduan rakitan dengan warna biru kobalt dan kuning.">
+<meta name="claude:search" content="Tutorial bergambar langkah demi langkah untuk memasang dan memakai skill Blog Engine by Ron (paket Dasar dan Pro) di Claude Code. Pembaca memilih paket dan jenis komputernya, lalu mengikuti langkah bernomor dengan ilustrasi, tombol salin perintah, dan centang progres. Bergaya buku panduan rakitan dengan warna biru dan latar terang khas ashrovy.com.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: patient teacher for complete beginners
-   IDEA an illustrated assembly manual: big numbered steps, one drawing per step, a check box when done
-   PICTURE the "article machine" (topic in, article out) on the cover, then a small drawing beside every step
-   COLOUR white paper, cobalt #2547d0 bands, sky panels, sunflower #ffcf3f marks "click/type this"
-   TYPE Plus Jakarta Sans 800 + 400, JetBrains Mono for things to type
-   LAYOUT cover band with machine drawing; chooser bar; steps as text left, drawing right; one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#151a2e,#eef1ff);--soft:light-dark(#4a5170,#b6bde0);--co:light-dark(#2547d0,#7f98ff);--sky:light-dark(#eaf0ff,#17214a);--line:light-dark(#d4dcf5,#2a376e);--sun:#ffcf3f;--term:#141826;--ok:light-dark(#1f8a4c,#5fd394);--warn:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Tutorial Blog Engine by Ron — styled with the ashrovy.com design system.
+   Tokens mirror ashrovy.github.io/src/styles/tokens.css; buttons, chips and icon
+   buttons copy src/components/Button.astro, .chip (global.css) and Header .icon-btn.
+   Theme follows ashrovy.com: light by default, dark when localStorage.theme === 'dark'. */
+:root{
+ --blue-50:#eff6ff;--blue-100:#dbeafe;--blue-200:#bfdbfe;--blue-400:#60a5fa;--blue-500:#3b82f6;--blue-600:#2563eb;--blue-700:#1d4ed8;--blue-900:#1e3a8a;--sky-400:#38bdf8;--navy-950:#0f172a;--white:#fff;
+ --color-bg:#f8fafc;--color-surface:#fff;--color-surface-soft:var(--blue-50);--color-surface-muted:#f1f5f9;--color-text:var(--navy-950);--color-text-muted:#64748b;
+ --color-border:#e2e8f0;--color-border-strong:#cbd5e1;--color-link:var(--blue-600);--color-heading-accent:var(--blue-900);--color-focus:var(--blue-500);--color-on-primary:#fff;
+ --ok-bg:#dcfce7;--ok-fg:#166534;--warn:#b3261e;--term:#0f172a;
+ --radius-sm:.5rem;--radius-md:.875rem;--radius-lg:1.25rem;--radius-xl:1.75rem;--radius-full:999px;--radius-btn:.75rem;
+ --shadow-sm:0 1px 2px rgb(15 23 42/.05);--shadow-md:0 1px 2px rgb(15 23 42/.04),0 8px 24px -12px rgb(15 23 42/.12);
+ --btn-ledge:4px;--btn-primary-top:#3b82f6;--btn-primary-bottom:#1e40af;--btn-primary-border:#1d4ed8;--btn-primary-highlight:#93c5fd;--btn-primary-ledge:#172f73;
+ --btn-primary-text-shadow:0 1px 0 rgb(23 54 156/.85);--btn-primary-glow:0 10px 20px -10px rgb(37 99 235/.7);
+ --btn-secondary-top:#fff;--btn-secondary-bottom:#e8edf4;--btn-secondary-border:#cbd5e1;--btn-secondary-highlight:#fff;--btn-secondary-ledge:#a9b6c9;--btn-secondary-text:var(--navy-950);--btn-secondary-glow:0 8px 16px -10px rgb(15 23 42/.25);
+ --btn-inverse-bottom:#e6eefc;--btn-inverse-border:#c7d7f5;--btn-inverse-ledge:#0f2a6b;--btn-inverse-glow:0 12px 24px -12px rgb(0 0 0/.5);
+ --tile-border:var(--blue-100);--tile-shadow:inset 0 1px 0 0 rgb(255 255 255/.9),0 2px 0 0 var(--blue-100);
+ --ease-out:cubic-bezier(.22,1,.36,1);--duration-fast:150ms;--duration-base:250ms;
+ --header-height:4.25rem;
+ /* short aliases used by the illustrations / older rules */
+ --bg:var(--color-bg);--ink:var(--color-text);--soft:var(--color-text-muted);--co:var(--color-link);--sky:var(--color-surface-soft);--line:var(--color-border);
+ color-scheme:light}
+:root[data-theme=dark]{
+ --color-bg:#0b1120;--color-surface:#111a2e;--color-surface-soft:#13213d;--color-surface-muted:#16213a;--color-text:#e2e8f0;--color-text-muted:#94a3b8;
+ --color-border:#1f2c46;--color-border-strong:#2b3b5c;--color-link:var(--blue-400);--color-heading-accent:var(--blue-200);
+ --ok-bg:rgb(34 197 94/.15);--ok-fg:#86efac;--warn:#ff8a80;
+ --btn-primary-ledge:#0f1f52;--btn-primary-glow:0 10px 22px -10px rgb(37 99 235/.55);
+ --btn-secondary-top:#1d2a45;--btn-secondary-bottom:#152038;--btn-secondary-border:#2b3b5c;--btn-secondary-highlight:rgb(255 255 255/.1);--btn-secondary-ledge:#070d1a;--btn-secondary-text:#e2e8f0;--btn-secondary-glow:0 8px 16px -10px rgb(0 0 0/.6);
+ --tile-border:#1f3460;--tile-shadow:inset 0 1px 0 0 rgb(255 255 255/.06),0 2px 0 0 #070d1a;
+ --shadow-sm:0 1px 2px rgb(0 0 0/.3);--shadow-md:0 1px 2px rgb(0 0 0/.3),0 8px 24px -12px rgb(0 0 0/.5);
+ color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
-h3{font-size:20px;font-weight:800;margin-top:22px}
+html{scroll-padding-top:calc(var(--header-height) + 72px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:17px/1.65 "Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.1;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--color-heading-accent)}
+h3{font-size:20px;font-weight:700;margin-top:22px}
 p{margin:10px 0}
-a{color:var(--co)}
+a{color:var(--color-link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:var(--radius-sm)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--color-surface);padding:8px 14px;border-radius:var(--radius-btn);font-weight:700}
+.skip:focus{top:12px}
 .wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
-.cover{background:#2547d0;color:#fff}
-.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
-.cover p{font-size:19px;color:#e3e9ff;max-width:34em}
-.cover svg{width:100%;height:auto;display:block}
-.pill{display:inline-block;background:var(--sun);color:#151a2e;font-weight:800;border-radius:99px;padding:2px 12px;font-size:14px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(5vw,16px)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.seg{display:inline-flex;border:2px solid var(--co);border-radius:12px;overflow:hidden}
-.seg button{font:inherit;font-weight:600;font-size:15px;border:0;background:transparent;color:var(--co);padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--co);color:var(--bg)}
-.seg button:focus-visible,.copy:focus-visible,.done:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.prog{font-weight:600;color:var(--soft);font-size:15px;margin-left:auto}
-.toc{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
-.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:600;background:var(--sky);color:var(--ink);padding:6px 12px;border-radius:99px}
-.step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;border-top:2px solid var(--line)}
-.step .num{display:flex;gap:14px;align-items:center;margin-bottom:6px}
-.step .num b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--co);color:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:800}
-.art{background:var(--sky);border-radius:18px;padding:16px}
-.art svg{width:100%;height:auto;display:block;color:var(--ink)}
-.art figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
 figure{margin:0}
-.cmd{display:flex;align-items:stretch;background:var(--term);border-radius:12px;margin:10px 0;overflow:hidden}
-.cmd code{flex:1;font:500 15px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#f2f4ff;padding:12px 14px;overflow-wrap:anywhere}
-.cmd code::before{content:"› ";color:var(--sun)}
-.copy{flex:none;font:inherit;font-size:14px;font-weight:600;border:0;background:var(--sun);color:#151a2e;padding:0 14px;min-width:72px;min-height:44px;cursor:pointer}
-kbd,.k{font:500 14px "JetBrains Mono",monospace;background:var(--sky);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.note{border-left:5px solid var(--sun);background:var(--sky);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+
+/* ---- Raised ("timbul") buttons — same recipe as ashrovy.com Button.astro ---- */
+.btn{--ledge:var(--btn-ledge);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.8rem 1.35rem;border:1px solid transparent;border-radius:var(--radius-btn);font:inherit;font-size:.875rem;font-weight:700;line-height:1;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;cursor:pointer;user-select:none;margin-bottom:var(--ledge);-webkit-tap-highlight-color:transparent;transform:translateY(0);transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out),background-position var(--duration-base) ease,filter var(--duration-fast) ease}
+.btn svg{flex:none;transition:transform var(--duration-base) var(--ease-out)}
+.btn:hover svg:last-child{transform:translateX(2px)}
+.btn--sm{min-height:2.5rem;padding:.6rem 1rem;--ledge:3px}
+.btn--lg{min-height:3.25rem;padding:1rem 1.65rem;font-size:1rem;--ledge:5px}
+.btn--primary{color:var(--color-on-primary);border-color:var(--btn-primary-border);background:linear-gradient(to bottom,var(--btn-primary-top) 0%,var(--btn-primary-bottom) 50%,var(--btn-primary-top) 100%);background-size:100% 200%;background-position:0 0;text-shadow:var(--btn-primary-text-shadow);box-shadow:inset 0 1px 0 0 var(--btn-primary-highlight),0 var(--ledge) 0 0 var(--btn-primary-ledge),var(--btn-primary-glow)}
+.btn--primary:hover{background-position:0 100%}
+.btn--secondary{color:var(--btn-secondary-text);border-color:var(--btn-secondary-border);background:linear-gradient(to bottom,var(--btn-secondary-top) 0%,var(--btn-secondary-bottom) 100%);box-shadow:inset 0 1px 0 0 var(--btn-secondary-highlight),0 var(--ledge) 0 0 var(--btn-secondary-ledge),var(--btn-secondary-glow)}
+.btn--secondary:hover{filter:brightness(1.03);color:var(--color-link)}
+.btn--inverse{color:var(--blue-900);border-color:var(--btn-inverse-border);background:linear-gradient(to bottom,var(--white) 0%,var(--btn-inverse-bottom) 100%);box-shadow:inset 0 1px 0 0 var(--white),0 var(--ledge) 0 0 var(--btn-inverse-ledge),var(--btn-inverse-glow)}
+.btn--inverse:hover{filter:brightness(1.04)}
+.btn:is(.btn--primary,.btn--secondary,.btn--inverse):active{transform:translateY(var(--ledge));box-shadow:inset 0 2px 4px 0 rgb(0 0 0/.18),0 0 0 0 transparent;filter:brightness(.97)}
+.btn--ghost-inverse{min-height:2.75rem;margin-bottom:0;background:transparent;color:#fff;padding-inline:.25rem;font-weight:600}
+.btn--ghost-inverse:hover{text-decoration:underline}
+
+/* ---- Chips (same as ashrovy.com .chip) ---- */
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:2.25rem;padding:.45rem .9rem;border:1px solid var(--btn-secondary-border);border-radius:var(--radius-full);background:linear-gradient(to bottom,var(--btn-secondary-top),var(--btn-secondary-bottom));box-shadow:inset 0 1px 0 0 var(--btn-secondary-highlight),0 2px 0 0 var(--btn-secondary-ledge);color:var(--color-text-muted);font:inherit;font-size:.875rem;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out),color var(--duration-fast) ease}
+.chip:hover{color:var(--color-text)}
+.chip:active{transform:translateY(2px);box-shadow:inset 0 2px 3px 0 rgb(0 0 0/.12)}
+.chip[aria-pressed=true]{border-color:var(--btn-primary-border);background:linear-gradient(to bottom,var(--btn-primary-top),var(--btn-primary-bottom));box-shadow:inset 0 1px 0 0 var(--btn-primary-highlight),0 2px 0 0 var(--btn-primary-ledge);color:var(--color-on-primary);text-shadow:var(--btn-primary-text-shadow)}
+
+/* ---- Icon button (same as ashrovy.com header .icon-btn) ---- */
+.icon-btn{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:1px solid var(--btn-secondary-border);border-radius:var(--radius-btn);background:linear-gradient(to bottom,var(--btn-secondary-top),var(--btn-secondary-bottom));box-shadow:inset 0 1px 0 0 var(--btn-secondary-highlight),0 2px 0 0 var(--btn-secondary-ledge);color:var(--color-text);cursor:pointer;transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out)}
+.icon-btn:hover{color:var(--color-link)}
+.icon-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 3px 0 rgb(0 0 0/.15)}
+:root[data-theme=dark] .theme-moon,:root:not([data-theme=dark]) .theme-sun{display:none}
+
+/* ---- Site header (mirrors ashrovy.com) ---- */
+.site{position:sticky;top:0;z-index:20;padding:0 max(5vw,16px);border-bottom:1px solid var(--color-border)}
+.site::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--color-bg) 82%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
+.site .wrap{height:var(--header-height);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.site .logo{display:inline-flex;color:var(--color-text);line-height:0;text-decoration:none}
+.site .logo svg{height:2rem;width:auto;aspect-ratio:949.4/216}
+.site nav ul{display:flex;gap:.25rem;margin:0;padding:0;list-style:none}
+.site nav a{display:block;padding:.5rem .85rem;border-radius:var(--radius-full);color:var(--color-text-muted);font-size:.875rem;font-weight:500;text-decoration:none;transition:color var(--duration-fast) ease,background-color var(--duration-fast) ease}
+.site nav a:hover{color:var(--color-text);background:var(--color-surface-muted)}
+.site nav a[aria-current=page]{color:var(--color-link);background:var(--color-surface-soft)}
+.site .actions{display:flex;align-items:center;gap:.5rem}
+.site .actions .btn{margin-bottom:3px}
+
+/* ---- Cover (same deep blue as the ashrovy.com community block) ---- */
+.cover{background:var(--blue-900);color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.cover h1{color:#fff}
+.cover p{font-size:19px;color:#dbeafe;max-width:34em}
+.cover .meta{font-size:16px;color:#bfdbfe}
+.cover .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.cover figure svg{width:100%;height:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:.5rem;background:rgb(56 189 248/.14);color:#e0f2fe;border:1px solid rgb(147 197 253/.35);font-weight:600;font-size:14px;border-radius:var(--radius-full);padding:4px 12px}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky-400)}
+
+/* ---- Chooser bar ---- */
+.bar{position:sticky;top:var(--header-height);z-index:15;background:var(--color-surface);border-bottom:1px solid var(--color-border);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.bar .lbl{font-weight:700;font-size:15px}
+.seg{display:inline-flex;gap:8px;padding-bottom:2px}
+.prog{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--color-text-muted);font-size:14px;margin-left:auto}
+.prog .track{width:96px;height:6px;border-radius:99px;background:var(--color-surface-muted);overflow:hidden}
+.prog .fill{display:block;height:100%;width:0;background:var(--color-link);border-radius:inherit;transition:width var(--duration-base) var(--ease-out)}
+
+/* ---- Table of contents ---- */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px) 16px;border-bottom:1px solid var(--color-border);scrollbar-width:thin}
+.toc a{flex:none}
+
+/* ---- Steps ---- */
+.step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;border-top:1px solid var(--color-border)}
+.step .num{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.step .num b{flex:none;width:52px;height:52px;border-radius:var(--radius-md);background:var(--color-surface-soft);color:var(--color-link);border:1px solid var(--tile-border);box-shadow:var(--tile-shadow);display:grid;place-items:center;font-size:22px;font-weight:800}
+.art{background:var(--color-surface-soft);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px}
+.art svg{width:100%;height:auto;display:block;color:var(--ink)}
+.art figcaption{font-size:14px;color:var(--color-text-muted);margin-top:8px}
+
+/* ---- Command boxes ---- */
+.cmd{display:flex;align-items:center;gap:10px;background:var(--term);border:1px solid #1e293b;border-radius:var(--radius-md);margin:12px 0;padding:6px 8px 6px 0}
+.cmd code{flex:1;font:500 15px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#f8fafc;padding:8px 6px 8px 14px;overflow-wrap:anywhere}
+.cmd code::before{content:"› ";color:var(--sky-400)}
+.cmd .copy{flex:none;min-width:84px;margin-bottom:3px}
+kbd,.k{font:500 14px "JetBrains Mono",ui-monospace,monospace;background:var(--color-surface-muted);border:1px solid var(--color-border);border-radius:6px;padding:1px 6px}
+kbd{box-shadow:0 2px 0 0 var(--color-border-strong)}
+
+/* ---- Notes, done buttons, badges ---- */
+.note{border:1px solid var(--color-border);border-left:4px solid var(--color-link);background:var(--color-surface-soft);padding:12px 16px;border-radius:var(--radius-md);margin:14px 0}
 .warn{border-left-color:var(--warn)}
 ol.sub,ul.sub{padding-left:22px;margin:8px 0}
 ol.sub li,ul.sub li{margin:6px 0}
-.done{display:inline-flex;gap:10px;align-items:center;font:inherit;font-weight:600;font-size:15px;margin-top:14px;border:2px solid var(--ok);color:var(--ok);background:transparent;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
-.done[aria-pressed=true]{background:var(--ok);color:var(--bg)}
-.pro{display:inline-block;background:var(--sun);color:#151a2e;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;vertical-align:middle}
-body.is-dasar .onlypro{display:none}
-body.is-pro .onlydasar{display:none}
-body.is-mac .win,body.is-win .mac{display:none}
+.done{margin-top:16px}
+.done[aria-pressed=true]{color:var(--ok-fg);border-color:color-mix(in srgb,var(--ok-fg) 40%,transparent);background:var(--ok-bg);box-shadow:inset 0 1px 0 0 rgb(255 255 255/.4),0 var(--ledge) 0 0 color-mix(in srgb,var(--ok-fg) 45%,transparent)}
+.pro{display:inline-flex;align-items:center;background:var(--color-surface-soft);color:var(--color-link);border:1px solid var(--tile-border);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:var(--radius-full);padding:2px 10px;vertical-align:middle}
+body.is-dasar .onlypro{display:none!important}
+body.is-pro .onlydasar{display:none!important}
+body.is-mac .win,body.is-win .mac{display:none!important}
+
+/* ---- Tables, cards ---- */
 table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--soft)}
-td code{font:500 14px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-border);vertical-align:top}
+th{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+td code{font:500 14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
-.card{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
-.card h3{margin-top:0}
-.dark{background:var(--sky)}
-footer{background:#2547d0;color:#e3e9ff;font-size:15px}
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.card h3{margin-top:0;font-size:18px}
+.card p{color:var(--color-text-muted);font-size:16px}
+.dark{background:var(--color-surface)}
+
+/* ---- Footer ---- */
+footer{background:var(--navy-950);color:#cbd5e1;font-size:15px}
+:root[data-theme=dark] footer{background:#070d1a}
 footer a{color:#fff}
-.scroll{overflow-x:auto}
+footer .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+footer .btn{margin-bottom:3px}
+
+@media(max-width:959px){.site nav{display:none}}
 @media(max-width:820px){.cover .wrap,.step{grid-template-columns:minmax(0,1fr)}.prog{margin-left:0;width:100%}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:600}}
+@media(max-width:600px){
+ .site .logo svg{height:1.6rem}.site .buy-price{display:none}
+ .bar{position:static}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--color-border)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--color-text-muted);font-weight:600}
+ .cmd{flex-wrap:wrap;padding:6px 8px}.cmd code{flex-basis:100%;padding-left:6px}.cmd .copy{margin-left:auto}}
 @media(prefers-reduced-motion:no-preference){.belt{animation:roll 1.2s linear infinite}@keyframes roll{to{stroke-dashoffset:-24}}}
+@media(prefers-reduced-motion:reduce){.btn:active,.chip:active,.icon-btn:active{transform:none}}
+@media(max-width:600px){html{scroll-padding-top:calc(var(--header-height) + 12px)}}
 </style>
 </head>
 <body class="is-dasar is-mac">
 
-<header class="band cover">
+<a class="skip" href="#siapkan">Lewati ke isi tutorial</a>
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="https://www.ashrovy.com/" aria-label="Ashrovy — kembali ke halaman utama"><svg viewBox="30 12 949.4 216" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 26L45 224H34ZM128 26L222 224H211ZM128 26L60.5 224H49.5ZM128 26L206.5 224H195.5ZM128 26L76 224H65ZM128 26L191 224H180ZM128 108L142 140L128 172L114 140ZM128 16L134 25L128 34L122 25ZM290.88 92.16L277.68 127.08L304.08 127.08ZM251.88 162.12L262.44 162.12L294.84 76.20L297.72 76.20L330.36 162.12L341.04 162.12L341.04 163.80L304.08 163.80L304.08 162.12L317.40 162.12L304.80 128.76L276.96 128.76L264.36 162.12L277.68 162.12L277.68 163.80L251.88 163.80ZM365.92 138.00L367.24 138.00Q368.56 144.48 370.66 148.92Q372.76 153.36 375.28 156.24Q377.80 159.12 380.56 160.68Q383.32 162.24 386.14 162.96Q388.96 163.68 391.54 163.80Q394.12 163.92 396.40 163.92Q402.76 163.92 406.84 162.00Q410.92 160.08 413.32 157.14Q415.72 154.20 416.68 150.78Q417.64 147.36 417.64 144.48Q417.64 140.28 416.08 137.28Q414.52 134.28 412.12 132.18Q409.72 130.08 406.90 128.76Q404.08 127.44 401.56 126.72L387.76 122.52Q378.04 119.52 373.06 114.60Q368.08 109.68 368.08 101.40Q368.08 96.00 370.00 91.38Q371.92 86.76 375.40 83.40Q378.88 80.04 383.74 78.12Q388.60 76.20 394.36 76.20Q398.56 76.20 401.38 76.92Q404.20 77.64 406.24 78.54Q408.28 79.44 409.90 80.16Q411.52 80.88 413.20 80.88Q414.76 80.88 415.30 80.46Q415.84 80.04 416.80 78.36L418.48 78.36L418.48 100.08L417.04 100.08Q416.32 95.76 414.58 91.74Q412.84 87.72 410.08 84.66Q407.32 81.60 403.42 79.74Q399.52 77.88 394.36 77.88Q391.48 77.88 388.00 78.66Q384.52 79.44 381.52 81.36Q378.52 83.28 376.54 86.40Q374.56 89.52 374.56 94.32Q374.56 98.16 376.12 100.86Q377.68 103.56 380.14 105.42Q382.60 107.28 385.66 108.54Q388.72 109.80 391.84 110.76L406.36 115.32Q408.64 116.04 412.12 117.24Q415.60 118.44 418.90 120.84Q422.20 123.24 424.54 127.20Q426.88 131.16 426.88 137.28Q426.88 142.92 424.78 148.02Q422.68 153.12 418.72 157.02Q414.76 160.92 409.12 163.26Q403.48 165.60 396.40 165.60Q393.88 165.60 391.96 165.54Q390.04 165.48 388.36 165.24Q386.68 165.00 385.00 164.70Q383.32 164.40 381.28 163.80Q378.88 163.08 376.12 162.12Q373.36 161.16 371.32 161.16Q369.52 161.16 368.86 161.88Q368.20 162.60 367.72 163.80L365.92 163.80ZM460.56 162.12L473.88 162.12L473.88 80.04L460.56 80.04L460.56 78.36L499.20 78.36L499.20 80.04L485.88 80.04L485.88 119.28L525.84 119.28L525.84 80.04L512.52 80.04L512.52 78.36L551.16 78.36L551.16 80.04L537.84 80.04L537.84 162.12L551.16 162.12L551.16 163.80L512.52 163.80L512.52 162.12L525.84 162.12L525.84 120.96L485.88 120.96L485.88 162.12L499.20 162.12L499.20 163.80L460.56 163.80ZM603.68 117.12L614.72 117.12Q618.08 117.12 620.84 116.28Q623.60 115.44 625.58 113.34Q627.56 111.24 628.64 107.64Q629.72 104.04 629.72 98.52Q629.72 92.28 628.10 88.50Q626.48 84.72 623.90 82.80Q621.32 80.88 618.14 80.28Q614.96 79.68 611.84 79.68Q609.68 79.68 607.46 79.74Q605.24 79.80 603.68 80.04ZM578.36 162.12L591.68 162.12L591.68 80.04L578.36 80.04L578.36 78.36L601.16 78.36Q602.60 78.36 604.04 78.30Q605.48 78.24 606.92 78.12Q608.36 78.12 609.80 78.06Q611.24 78.00 612.68 78.00Q619.76 78.00 625.16 78.78Q630.56 79.56 635.24 83.28Q639.44 86.52 641.18 90.60Q642.92 94.68 642.92 98.28Q642.92 100.08 642.26 102.90Q641.60 105.72 639.38 108.66Q637.16 111.60 632.96 114.06Q628.76 116.52 621.80 117.36L621.80 117.60Q623.72 117.84 627.02 118.50Q630.32 119.16 633.74 120.72Q637.16 122.28 640.04 124.86Q642.92 127.44 644.12 131.52Q644.84 133.92 645.14 136.98Q645.44 140.04 645.62 143.28Q645.80 146.52 645.98 149.52Q646.16 152.52 646.64 154.56Q647.36 157.68 648.92 160.20Q650.48 162.72 653.96 162.72Q655.52 162.72 657.20 162.12Q658.88 161.52 660.20 160.20L661.28 161.52Q660.68 162.00 659.90 162.54Q659.12 163.08 657.92 163.56Q656.72 164.04 654.98 164.34Q653.24 164.64 650.72 164.64Q645.92 164.64 642.74 163.44Q639.56 162.24 637.64 159.90Q635.72 157.56 634.82 154.14Q633.92 150.72 633.56 146.16L632.72 135.24Q632.24 129.24 630.32 125.88Q628.40 122.52 625.82 120.96Q623.24 119.40 620.48 119.10Q617.72 118.80 615.68 118.80L603.68 118.80L603.68 162.12L617.00 162.12L617.00 163.80L578.36 163.80ZM701.36 120.96Q701.36 131.76 702.80 139.80Q704.24 147.84 707.60 153.24Q710.96 158.64 716.24 161.28Q721.52 163.92 729.32 163.92Q737.00 163.92 742.34 161.28Q747.68 158.64 751.04 153.24Q754.40 147.84 755.84 139.80Q757.28 131.76 757.28 120.96Q757.28 112.68 756.20 104.94Q755.12 97.20 752.06 91.14Q749.00 85.08 743.54 81.48Q738.08 77.88 729.32 77.88Q720.56 77.88 715.10 81.48Q709.64 85.08 706.58 91.14Q703.52 97.20 702.44 104.94Q701.36 112.68 701.36 120.96ZM687.56 120.96Q687.56 111.36 691.34 103.20Q695.12 95.04 701.06 89.04Q707.00 83.04 714.44 79.62Q721.88 76.20 729.32 76.20Q737.24 76.20 744.74 79.62Q752.24 83.04 758.12 89.04Q764.00 95.04 767.54 103.20Q771.08 111.36 771.08 120.96Q771.08 129.36 767.84 137.40Q764.60 145.44 758.96 151.68Q753.32 157.92 745.70 161.76Q738.08 165.60 729.32 165.60Q720.32 165.60 712.64 161.88Q704.96 158.16 699.38 151.98Q693.80 145.80 690.68 137.70Q687.56 129.60 687.56 120.96ZM792.80 78.36L829.88 78.36L829.88 80.04L816.56 80.04L843.20 149.64L869.48 80.04L856.40 80.04L856.40 78.36L882.32 78.36L882.32 80.04L871.52 80.04L839.24 165.60L836.24 165.60L803.60 80.04L792.80 80.04ZM915.24 162.12L928.56 162.12L928.56 127.68L901.56 80.04L890.64 80.04L890.64 78.36L927.36 78.36L927.36 80.04L915.36 80.04L939.36 122.28L962.04 80.04L949.92 80.04L949.92 78.36L975.60 78.36L975.60 80.04L963.96 80.04L940.56 123.84L940.56 162.12L953.88 162.12L953.88 163.80L915.24 163.80Z"></path></svg></a>
+  <nav aria-label="Navigasi utama"><ul><li><a href="https://www.ashrovy.com/">Home</a></li><li><a href="https://www.ashrovy.com/skills/" aria-current="page">AI Skills</a></li><li><a href="https://www.ashrovy.com/events/">Events</a></li><li><a href="https://www.ashrovy.com/insights/">Insights</a></li><li><a href="https://www.ashrovy.com/about/">About</a></li></ul></nav>
+  <div class="actions">
+   <button class="icon-btn" type="button" id="themeToggle" aria-label="Ganti ke mode gelap"><svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+   <a class="btn btn--primary btn--sm" href="https://www.ashrovy.com/skills/ai-blog-automation/#cara-beli">Beli skill<span class="buy-price">&nbsp;· Rp35.000</span></a>
+  </div>
+ </div>
+</header>
+
+<section class="band cover" aria-label="Pembuka tutorial">
  <div class="wrap">
   <div>
    <span class="pill">Panduan untuk pemula total</span>
    <h1 style="margin-top:14px">Tutorial Blog Engine by Ron</h1>
    <p>Kamu kasih topik, Claude riset dan menulis artikel blog yang siap tayang. Ikuti langkah di halaman ini dari atas ke bawah. Tidak perlu bisa coding. Setiap perintah tinggal kamu salin lalu tempel.</p>
-   <p style="font-size:16px">Waktu pemasangan pertama: sekitar 30–60 menit, cukup sekali. Setelah itu, membuat artikel cukup satu kalimat.</p>
+   <p class="meta">Waktu pemasangan pertama: sekitar 30–60 menit, cukup sekali. Setelah itu, membuat artikel cukup satu kalimat.</p>
+   <div class="ctas">
+    <a class="btn btn--inverse btn--lg" href="#siapkan">Mulai langkah pertama <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--ghost-inverse" href="https://www.ashrovy.com/skills/ai-blog-automation/#cara-beli">Belum punya skill-nya? Beli Rp35.000 (Dasar + Pro)</a>
+   </div>
   </div>
   <figure>
    <svg viewBox="0 0 560 340" role="img" aria-label="Mesin artikel: topik masuk di kiri, melewati riset, menulis, dan pemeriksaan, keluar sebagai artikel siap tayang di kanan">
-    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcf3f"/></marker></defs>
-    <rect x="20" y="236" width="520" height="22" rx="11" fill="#1a37a8"/>
-    <line class="belt" x1="34" y1="247" x2="526" y2="247" stroke="#ffcf3f" stroke-width="4" stroke-dasharray="12 12"/>
-    <g transform="translate(26 150)"><rect width="78" height="84" rx="8" fill="#fff"/><rect x="12" y="16" width="54" height="7" rx="3" fill="#2547d0"/><rect x="12" y="32" width="40" height="6" rx="3" fill="#c9d4ff"/><rect x="12" y="46" width="48" height="6" rx="3" fill="#c9d4ff"/><text x="39" y="150" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Topik</text></g>
-    <g transform="translate(140 70)"><rect width="290" height="166" rx="18" fill="#fff"/><rect y="132" width="290" height="34" rx="0" fill="#dfe6ff"/><rect width="290" height="166" rx="18" fill="none" stroke="#1a37a8" stroke-width="3"/>
-     <g font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#151a2e" text-anchor="middle">
-      <circle cx="52" cy="62" r="30" fill="#eaf0ff"/><circle cx="48" cy="58" r="12" fill="none" stroke="#2547d0" stroke-width="4"/><line x1="57" y1="67" x2="67" y2="77" stroke="#2547d0" stroke-width="5" stroke-linecap="round"/><text x="52" y="118">Riset</text>
-      <circle cx="145" cy="62" r="30" fill="#eaf0ff"/><path d="M130 76l6-18 22-22 8 8-22 22z" fill="#ffcf3f" stroke="#151a2e" stroke-width="2"/><text x="145" y="118">Menulis</text>
-      <circle cx="238" cy="62" r="30" fill="#eaf0ff"/><path d="M224 62l10 10 20-22" fill="none" stroke="#1f8a4c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="118">Cek</text>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker></defs>
+    <rect x="20" y="236" width="520" height="22" rx="11" fill="#1d4ed8"/>
+    <line class="belt" x1="34" y1="247" x2="526" y2="247" stroke="#38bdf8" stroke-width="4" stroke-dasharray="12 12"/>
+    <g transform="translate(26 150)"><rect width="78" height="84" rx="8" fill="#fff"/><rect x="12" y="16" width="54" height="7" rx="3" fill="#2563eb"/><rect x="12" y="32" width="40" height="6" rx="3" fill="#bfdbfe"/><rect x="12" y="46" width="48" height="6" rx="3" fill="#bfdbfe"/><text x="39" y="150" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Topik</text></g>
+    <g transform="translate(140 70)"><rect width="290" height="166" rx="18" fill="#fff"/><rect y="132" width="290" height="34" rx="0" fill="#dbeafe"/><rect width="290" height="166" rx="18" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+     <g font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">
+      <circle cx="52" cy="62" r="30" fill="#eff6ff"/><circle cx="48" cy="58" r="12" fill="none" stroke="#2563eb" stroke-width="4"/><line x1="57" y1="67" x2="67" y2="77" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><text x="52" y="118">Riset</text>
+      <circle cx="145" cy="62" r="30" fill="#eff6ff"/><path d="M130 76l6-18 22-22 8 8-22 22z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/><text x="145" y="118">Menulis</text>
+      <circle cx="238" cy="62" r="30" fill="#eff6ff"/><path d="M224 62l10 10 20-22" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="118">Cek</text>
      </g>
-     <line x1="86" y1="62" x2="110" y2="62" stroke="#2547d0" stroke-width="3" marker-end="url(#ar)"/><line x1="179" y1="62" x2="203" y2="62" stroke="#2547d0" stroke-width="3" marker-end="url(#ar)"/>
-     <text x="145" y="154" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#1a37a8" text-anchor="middle">dikerjakan Claude, kamu tinggal menunggu</text>
+     <line x1="86" y1="62" x2="110" y2="62" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/><line x1="179" y1="62" x2="203" y2="62" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/>
+     <text x="145" y="154" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">dikerjakan Claude, kamu tinggal menunggu</text>
     </g>
-    <g transform="translate(452 128)"><rect width="88" height="106" rx="8" fill="#fff"/><rect x="0" y="0" width="88" height="30" rx="8" fill="#ffcf3f"/><rect x="12" y="42" width="64" height="6" rx="3" fill="#2547d0"/><rect x="12" y="56" width="56" height="5" rx="2" fill="#c9d4ff"/><rect x="12" y="68" width="62" height="5" rx="2" fill="#c9d4ff"/><rect x="12" y="80" width="44" height="5" rx="2" fill="#c9d4ff"/><text x="44" y="172" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Artikel siap</text></g>
-    <line x1="106" y1="190" x2="136" y2="190" stroke="#ffcf3f" stroke-width="4" marker-end="url(#ar)"/><line x1="432" y1="190" x2="448" y2="190" stroke="#ffcf3f" stroke-width="4" marker-end="url(#ar)"/>
-    <text x="280" y="330" fill="#e3e9ff" font-size="14" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi alur kerja Blog Engine</text>
+    <g transform="translate(452 128)"><rect width="88" height="106" rx="8" fill="#fff"/><rect x="0" y="0" width="88" height="30" rx="8" fill="#38bdf8"/><rect x="12" y="42" width="64" height="6" rx="3" fill="#2563eb"/><rect x="12" y="56" width="56" height="5" rx="2" fill="#bfdbfe"/><rect x="12" y="68" width="62" height="5" rx="2" fill="#bfdbfe"/><rect x="12" y="80" width="44" height="5" rx="2" fill="#bfdbfe"/><text x="44" y="172" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Artikel siap</text></g>
+    <line x1="106" y1="190" x2="136" y2="190" stroke="#38bdf8" stroke-width="4" marker-end="url(#ar)"/><line x1="432" y1="190" x2="448" y2="190" stroke="#38bdf8" stroke-width="4" marker-end="url(#ar)"/>
+    <text x="280" y="330" fill="#dbeafe" font-size="14" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi alur kerja Blog Engine</text>
    </svg>
   </figure>
  </div>
-</header>
+</section>
 
 <div class="bar" role="region" aria-label="Pilihan paket dan komputer">
  <div class="wrap">
-  <span style="font-weight:800;font-size:15px">Paket yang kamu beli:</span>
-  <span class="seg" id="segPkg"><button type="button" data-v="dasar" aria-pressed="true">Dasar</button><button type="button" data-v="pro" aria-pressed="false">Pro</button></span>
-  <span style="font-weight:800;font-size:15px">Komputermu:</span>
-  <span class="seg" id="segOs"><button type="button" data-v="mac" aria-pressed="true">Mac</button><button type="button" data-v="win" aria-pressed="false">Windows</button></span>
-  <span class="prog" id="prog">0 langkah selesai</span>
+  <span class="lbl" id="lblPkg">Paket yang kamu pakai:</span>
+  <span class="seg" id="segPkg" role="group" aria-labelledby="lblPkg"><button class="chip" type="button" data-v="dasar" aria-pressed="true">Dasar</button><button class="chip" type="button" data-v="pro" aria-pressed="false">Pro</button></span>
+  <span class="lbl" id="lblOs">Komputermu:</span>
+  <span class="seg" id="segOs" role="group" aria-labelledby="lblOs"><button class="chip" type="button" data-v="mac" aria-pressed="true">Mac</button><button class="chip" type="button" data-v="win" aria-pressed="false">Windows</button></span>
+  <span class="prog"><span class="track" aria-hidden="true"><span class="fill" id="progFill"></span></span><span id="prog" aria-live="polite">0 langkah selesai</span></span>
  </div>
 </div>
 <nav class="toc" aria-label="Daftar isi">
- <a href="#siapkan">Yang perlu disiapkan</a><a href="#terminal">Kenalan dengan Terminal</a><a href="#claude">Pasang Claude Code</a><a href="#python">Cek Python</a><a href="#plugin">Pasang plugin</a><a href="#skill">Pasang skill</a><a href="#izin">Pertanyaan izin</a><a href="#setup">Setup pertama</a><a href="#artikel">Artikel pertama</a><a href="#terbit">Terbitkan</a><a href="#pro" class="onlypro">Fitur Pro</a><a href="#harian">Pemakaian harian</a><a href="#masalah">Kalau ada masalah</a><a href="#kamus">Kamus istilah</a>
+ <a class="chip" href="#siapkan">Yang perlu disiapkan</a><a class="chip" href="#terminal">Kenalan dengan Terminal</a><a class="chip" href="#claude">Pasang Claude Code</a><a class="chip" href="#python">Cek Python</a><a class="chip" href="#plugin">Pasang plugin</a><a class="chip" href="#skill">Pasang skill</a><a class="chip" href="#izin">Pertanyaan izin</a><a class="chip" href="#setup">Setup pertama</a><a class="chip" href="#artikel">Artikel pertama</a><a class="chip" href="#terbit">Terbitkan</a><a class="chip onlypro" href="#pro">Fitur Pro</a><a class="chip" href="#harian">Pemakaian harian</a><a class="chip" href="#masalah">Kalau ada masalah</a><a class="chip" href="#kamus">Kamus istilah</a>
 </nav>
 
 <main>
@@ -136,7 +257,7 @@ footer a{color:#fff}
    <div class="card"><h3>Alamat website / blog</h3><p>Misalnya <span class="k">https://namabisnismu.com</span>. Claude membaca website ini untuk mengenal bisnismu.</p></div>
    <div class="card"><h3>Nomor WhatsApp atau link tujuan</h3><p>Ke mana pembaca diarahkan di akhir artikel (WhatsApp, form, halaman pendaftaran, atau email).</p></div>
    <div class="card"><h3>2–6 keunggulan bisnismu</h3><p>Hal yang benar dan boleh disebut, misalnya "kelas maksimal 10 orang". Artikel hanya menyebut keunggulan yang kamu tulis di sini.</p></div>
-   <div class="card"><h3>File skill dari pembelian</h3><p>Folder <span class="k skn">blog-engine-by-ron</span> yang kamu terima setelah membeli (biasanya file .zip).</p></div>
+   <div class="card"><h3>File skill dari pembelian</h3><p>Folder <span class="k skn">blog-engine-by-ron</span> yang kamu terima setelah membeli (file .zip). Belum punya? <a href="https://www.ashrovy.com/skills/ai-blog-automation/#cara-beli">Begini cara belinya</a>.</p></div>
   </div>
   <p class="note onlypro"><span class="pro">Pro</span> Untuk fitur Pro, siapkan juga akses admin WordPress-mu dan logo bisnis (file PNG). Notion dan Google Docs boleh disambungkan belakangan.</p>
  </div>
@@ -151,16 +272,16 @@ footer a{color:#fff}
   <h3>Cara memakai perintah di halaman ini</h3>
   <ol class="sub"><li>Klik tombol kuning <b>Salin</b> di samping perintah.</li><li>Klik di dalam jendela Terminal.</li><li>Tempel: <span class="mac"><kbd>⌘ Command</kbd> + <kbd>V</kbd></span><span class="win">klik kanan, atau <kbd>Ctrl</kbd> + <kbd>V</kbd></span>.</li><li>Tekan <kbd>Enter</kbd>, lalu tunggu sampai selesai.</li></ol>
   <p class="note">Tanda <b>›</b> di depan perintah hanya penanda. Tombol Salin tidak ikut menyalinnya.</p>
-  <button class="done" type="button" data-step="terminal" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="terminal" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 250" role="img" aria-label="Jendela Terminal dengan satu perintah yang ditempel dan kursor berkedip">
-   <rect x="10" y="10" width="380" height="230" rx="14" fill="#141826"/><rect x="10" y="10" width="380" height="34" rx="14" fill="#262c42"/><rect x="10" y="30" width="380" height="14" fill="#262c42"/>
+   <rect x="10" y="10" width="380" height="230" rx="14" fill="#0f172a"/><rect x="10" y="10" width="380" height="34" rx="14" fill="#1e293b"/><rect x="10" y="30" width="380" height="14" fill="#1e293b"/>
    <circle cx="34" cy="27" r="6" fill="#ff5f57"/><circle cx="54" cy="27" r="6" fill="#febc2e"/><circle cx="74" cy="27" r="6" fill="#28c840"/>
-   <text x="200" y="32" fill="#9aa3c7" font-size="13" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Terminal</text>
-   <g font-family="JetBrains Mono,monospace" font-size="14"><text x="30" y="80" fill="#ffcf3f">›</text><text x="46" y="80" fill="#f2f4ff">perintah yang kamu tempel</text>
-   <rect x="30" y="94" width="10" height="18" fill="#f2f4ff"/><text x="30" y="150" fill="#7ee2a8">✓ selesai</text></g>
-   <rect x="232" y="176" width="140" height="46" rx="12" fill="#ffcf3f"/><text x="302" y="205" font-size="16" font-weight="800" text-anchor="middle" fill="#151a2e" font-family="Plus Jakarta Sans,sans-serif">Enter ⏎</text>
+   <text x="200" y="32" fill="#94a3b8" font-size="13" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Terminal</text>
+   <g font-family="JetBrains Mono,monospace" font-size="14"><text x="30" y="80" fill="#38bdf8">›</text><text x="46" y="80" fill="#f8fafc">perintah yang kamu tempel</text>
+   <rect x="30" y="94" width="10" height="18" fill="#f8fafc"/><text x="30" y="150" fill="#86efac">✓ selesai</text></g>
+   <rect x="232" y="176" width="140" height="46" rx="12" fill="#38bdf8"/><text x="302" y="205" font-size="16" font-weight="800" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans,sans-serif">Enter ⏎</text>
   </svg>
   <figcaption>Tempel perintah, tekan Enter, tunggu tulisan berhenti bergerak.</figcaption>
  </figure>
@@ -172,24 +293,24 @@ footer a{color:#fff}
   <p>Claude Code adalah Claude yang bisa bekerja langsung di komputermu: membuka file, menjalankan riset, dan menyimpan artikel.</p>
   <div class="win"><p class="note">Windows perlu <b>Git for Windows</b> lebih dulu. Unduh di <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a>, pasang dengan pilihan bawaan (klik Next terus sampai selesai).</p></div>
   <h3>Tempel perintah ini di Terminal</h3>
-  <div class="mac"><div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy" type="button">Salin</button></div></div>
-  <div class="win"><div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button class="copy" type="button">Salin</button></div></div>
+  <div class="mac"><div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div></div>
+  <div class="win"><div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div></div>
   <p>Setelah selesai, <b>tutup Terminal lalu buka lagi</b>, kemudian jalankan Claude:</p>
-  <div class="cmd"><code>claude</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code>claude</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Pertama kali, browser akan terbuka untuk login. Masuk dengan akun Claude berbayarmu, lalu kembali ke Terminal. Jalankan Claude Code dari folder <i>Home</i> (folder bawaan saat Terminal dibuka) supaya tidak salah tempat.</p>
   <p class="note">Panduan resmi dan cara lain memasang: <a href="https://docs.claude.com/en/docs/claude-code/setup">docs.claude.com/en/docs/claude-code/setup</a>.</p>
-  <button class="done" type="button" data-step="claude" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="claude" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 250" role="img" aria-label="Claude Code terbuka di Terminal, siap menerima ketikan">
-   <rect x="10" y="10" width="380" height="230" rx="14" fill="#141826"/><rect x="10" y="10" width="380" height="34" rx="14" fill="#262c42"/><rect x="10" y="30" width="380" height="14" fill="#262c42"/>
+   <rect x="10" y="10" width="380" height="230" rx="14" fill="#0f172a"/><rect x="10" y="10" width="380" height="34" rx="14" fill="#1e293b"/><rect x="10" y="30" width="380" height="14" fill="#1e293b"/>
    <circle cx="34" cy="27" r="6" fill="#ff5f57"/><circle cx="54" cy="27" r="6" fill="#febc2e"/><circle cx="74" cy="27" r="6" fill="#28c840"/>
    <rect x="30" y="62" width="340" height="62" rx="10" fill="none" stroke="#d97757" stroke-width="2"/>
    <text x="46" y="88" fill="#d97757" font-size="15" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">✻ Welcome to Claude Code</text>
-   <text x="46" y="110" fill="#9aa3c7" font-size="12" font-family="JetBrains Mono,monospace">sudah login, siap dipakai</text>
-   <rect x="30" y="150" width="340" height="44" rx="10" fill="none" stroke="#9aa3c7" stroke-width="1.5"/>
-   <text x="46" y="177" fill="#f2f4ff" font-size="14" font-family="JetBrains Mono,monospace">› ketik pesan di sini</text>
-   <text x="200" y="222" fill="#9aa3c7" font-size="12" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Kotak bawah = tempat kamu mengetik ke Claude</text>
+   <text x="46" y="110" fill="#94a3b8" font-size="12" font-family="JetBrains Mono,monospace">sudah login, siap dipakai</text>
+   <rect x="30" y="150" width="340" height="44" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+   <text x="46" y="177" fill="#f8fafc" font-size="14" font-family="JetBrains Mono,monospace">› ketik pesan di sini</text>
+   <text x="200" y="222" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Kotak bawah = tempat kamu mengetik ke Claude</text>
   </svg>
   <figcaption>Ilustrasi. Tampilan asli bisa sedikit berbeda, tapi selalu ada kotak ketik di bawah.</figcaption>
  </figure>
@@ -199,21 +320,21 @@ footer a{color:#fff}
  <div>
   <div class="num"><b>3</b><h2>Cek Python</h2></div>
   <p>Skill ini memakai Python (program kecil yang sudah ada di banyak komputer). Cek dulu apakah sudah terpasang. Buka <b>jendela Terminal baru</b> (bukan di dalam Claude), lalu tempel:</p>
-  <div class="mac"><div class="cmd"><code>python3 --version</code><button class="copy" type="button">Salin</button></div>
+  <div class="mac"><div class="cmd"><code>python3 --version</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
    <ul class="sub"><li>Muncul <b>Python 3.9</b> atau lebih baru → aman, lanjut ke langkah 4.</li><li>Muncul jendela "install command line developer tools" → klik <b>Install</b>, tunggu selesai, lalu cek lagi.</li></ul></div>
-  <div class="win"><div class="cmd"><code>python --version</code><button class="copy" type="button">Salin</button></div>
+  <div class="win"><div class="cmd"><code>python --version</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
    <ul class="sub"><li>Muncul <b>Python 3.9</b> atau lebih baru → aman.</li><li>Tidak muncul / membuka Microsoft Store → unduh dari <a href="https://www.python.org/downloads/">python.org/downloads</a>. Saat memasang, <b>centang "Add python.exe to PATH"</b> di layar pertama. Tutup dan buka lagi PowerShell, lalu cek lagi.</li></ul></div>
-  <button class="done" type="button" data-step="python" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="python" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 220" role="img" aria-label="Layar pemasang Python dengan kotak Add python.exe to PATH yang harus dicentang">
-   <rect x="20" y="16" width="360" height="190" rx="14" fill="#fff" stroke="#c9d4ff" stroke-width="2"/>
-   <text x="40" y="52" font-size="16" font-weight="800" fill="#151a2e" font-family="Plus Jakarta Sans,sans-serif">Install Python 3</text>
-   <rect x="40" y="70" width="200" height="40" rx="8" fill="#eaf0ff"/><text x="56" y="95" font-size="14" fill="#2547d0" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">→ Install Now</text>
-   <rect x="34" y="134" width="300" height="42" rx="10" fill="#fff4cc" stroke="#ffcf3f" stroke-width="3"/>
-   <rect x="46" y="146" width="18" height="18" rx="4" fill="#2547d0"/><path d="M50 155l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/>
-   <text x="74" y="161" font-size="14" fill="#151a2e" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Add python.exe to PATH</text>
-   <text x="200" y="198" font-size="12" fill="#4a5170" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Khusus Windows: centang dulu, baru klik Install Now</text>
+   <rect x="20" y="16" width="360" height="190" rx="14" fill="#fff" stroke="#bfdbfe" stroke-width="2"/>
+   <text x="40" y="52" font-size="16" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans,sans-serif">Install Python 3</text>
+   <rect x="40" y="70" width="200" height="40" rx="8" fill="#eff6ff"/><text x="56" y="95" font-size="14" fill="#2563eb" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">→ Install Now</text>
+   <rect x="34" y="134" width="300" height="42" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+   <rect x="46" y="146" width="18" height="18" rx="4" fill="#2563eb"/><path d="M50 155l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/>
+   <text x="74" y="161" font-size="14" fill="#0f172a" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Add python.exe to PATH</text>
+   <text x="200" y="198" font-size="12" fill="#64748b" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Khusus Windows: centang dulu, baru klik Install Now</text>
   </svg>
   <figcaption>Kotak kuning adalah centang yang paling sering terlewat.</figcaption>
  </figure>
@@ -224,20 +345,20 @@ footer a{color:#fff}
   <div class="num"><b>4</b><h2>Pasang plugin claude-blog</h2></div>
   <p>Blog Engine memakai "tim penulis" dari plugin gratis <b>claude-blog</b> (penulis artikel dan pemeriksa kualitas). Pasang sekali saja.</p>
   <p>Di dalam Claude Code (setelah mengetik <span class="k">claude</span>), ketik perintah pertama ini lalu <kbd>Enter</kbd>:</p>
-  <div class="cmd"><code>/plugin marketplace add AgriciDaniel/claude-blog</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code>/plugin marketplace add AgriciDaniel/claude-blog</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Setelah selesai, ketik perintah kedua:</p>
-  <div class="cmd"><code>/plugin install claude-blog@agricidaniel-blog</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code>/plugin install claude-blog@agricidaniel-blog</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Kalau muncul pilihan, pilih yang memasang untuk akunmu (user). Setelah itu <b>keluar dari Claude</b> (ketik <span class="k">/exit</span>) lalu jalankan <span class="k">claude</span> lagi.</p>
   <p class="note">Perintah yang diawali garis miring <b>/</b> diketik di dalam Claude Code, bukan di Terminal biasa.</p>
-  <button class="done" type="button" data-step="plugin" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="plugin" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 230" role="img" aria-label="Blog Engine bekerja sama dengan plugin claude-blog: penulis dan pemeriksa">
    <g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
-   <rect x="140" y="20" width="120" height="70" rx="14" fill="#2547d0"/><text x="200" y="52" fill="#fff" font-size="15" font-weight="800">Blog Engine</text><text x="200" y="72" fill="#c9d4ff" font-size="12">pengatur kerja</text>
-   <line x1="170" y1="92" x2="110" y2="134" stroke="#2547d0" stroke-width="3"/><line x1="230" y1="92" x2="290" y2="134" stroke="#2547d0" stroke-width="3"/>
-   <rect x="30" y="136" width="160" height="70" rx="14" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="110" y="166" fill="#151a2e" font-size="14" font-weight="800">Penulis</text><text x="110" y="186" fill="#4a5170" font-size="12">dari claude-blog</text>
-   <rect x="210" y="136" width="160" height="70" rx="14" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="290" y="166" fill="#151a2e" font-size="14" font-weight="800">Pemeriksa</text><text x="290" y="186" fill="#4a5170" font-size="12">beri skor 0–100</text>
+   <rect x="140" y="20" width="120" height="70" rx="14" fill="#2563eb"/><text x="200" y="52" fill="#fff" font-size="15" font-weight="800">Blog Engine</text><text x="200" y="72" fill="#bfdbfe" font-size="12">pengatur kerja</text>
+   <line x1="170" y1="92" x2="110" y2="134" stroke="#2563eb" stroke-width="3"/><line x1="230" y1="92" x2="290" y2="134" stroke="#2563eb" stroke-width="3"/>
+   <rect x="30" y="136" width="160" height="70" rx="14" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="110" y="166" fill="#0f172a" font-size="14" font-weight="800">Penulis</text><text x="110" y="186" fill="#64748b" font-size="12">dari claude-blog</text>
+   <rect x="210" y="136" width="160" height="70" rx="14" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="290" y="166" fill="#0f172a" font-size="14" font-weight="800">Pemeriksa</text><text x="290" y="186" fill="#64748b" font-size="12">beri skor 0–100</text>
    </g>
   </svg>
   <figcaption>Tanpa plugin ini, Blog Engine akan berhenti dan mengingatkanmu memasangnya.</figcaption>
@@ -250,26 +371,26 @@ footer a{color:#fff}
   <p>Skill harus berada di folder khusus bernama <span class="k">skills</span>. Ada dua cara. Pilih yang paling mudah buatmu.</p>
   <h3>Cara paling mudah: minta Claude</h3>
   <ol class="sub"><li>Ekstrak file .zip pembelian (klik dua kali di <span class="mac">Finder</span><span class="win">File Explorer, lalu "Extract All"</span>). Biarkan hasilnya di folder <b>Downloads</b>.</li><li>Di Claude Code, ketik kalimat ini (ubah lokasinya bila foldermu ada di tempat lain):</li></ol>
-  <div class="cmd"><code>Tolong pasang skill dari folder Downloads/<span class="skn">blog-engine-by-ron</span> ke folder skill Claude Code milikku (~/.claude/skills), lalu pastikan file SKILL.md ada di dalamnya.</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code>Tolong pasang skill dari folder Downloads/<span class="skn">blog-engine-by-ron</span> ke folder skill Claude Code milikku (~/.claude/skills), lalu pastikan file SKILL.md ada di dalamnya.</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Claude akan meminta izin untuk menyalin file. Pilih <b>Yes</b> (lihat langkah 6).</p>
   <h3>Cara manual</h3>
   <div class="mac"><ol class="sub"><li>Buka Finder, tekan <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>, ketik <span class="k">~/.claude/skills</span>, Enter. Kalau folder tidak ada, buka <span class="k">~/.claude</span> dan buat folder baru bernama <b>skills</b>.</li><li>Seret folder <span class="k skn">blog-engine-by-ron</span> ke dalamnya.</li></ol></div>
   <div class="win"><ol class="sub"><li>Buka File Explorer, klik kolom alamat di atas, ketik <span class="k">%USERPROFILE%\.claude</span>, Enter. Buat folder baru bernama <b>skills</b> bila belum ada, lalu buka.</li><li>Seret folder <span class="k skn">blog-engine-by-ron</span> ke dalamnya.</li></ol></div>
   <p class="note warn">Pastikan susunannya <b>skills → <span class="skn">blog-engine-by-ron</span> → SKILL.md</b>. Kesalahan paling sering: foldernya bertumpuk dua kali (skills → <span class="skn">blog-engine-by-ron</span> → <span class="skn">blog-engine-by-ron</span> → SKILL.md) sehingga skill tidak terbaca.</p>
   <p>Terakhir, <b>keluar dari Claude</b> (<span class="k">/exit</span>) lalu jalankan <span class="k">claude</span> lagi supaya skill baru terbaca.</p>
-  <button class="done" type="button" data-step="skill" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="skill" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 270" role="img" aria-label="Susunan folder yang benar: folder skills berisi folder blog engine yang langsung berisi SKILL.md">
    <g font-family="Plus Jakarta Sans,sans-serif" font-size="14">
-   <path d="M30 40h50l10 10h90v40H30z" fill="#ffcf3f"/><text x="44" y="78" font-weight="800" fill="#151a2e">.claude</text>
-   <line x1="56" y1="92" x2="56" y2="128" stroke="#4a5170" stroke-width="2"/><line x1="56" y1="128" x2="80" y2="128" stroke="#4a5170" stroke-width="2"/>
-   <path d="M82 108h50l10 10h90v40H82z" fill="#ffcf3f"/><text x="96" y="146" font-weight="800" fill="#151a2e">skills</text>
-   <line x1="108" y1="160" x2="108" y2="196" stroke="#4a5170" stroke-width="2"/><line x1="108" y1="196" x2="132" y2="196" stroke="#4a5170" stroke-width="2"/>
-   <path d="M134 176h50l10 10h170v40H134z" fill="#2547d0"/><text x="148" y="214" font-weight="800" fill="#fff" class="skn">blog-engine-by-ron</text>
-   <line x1="160" y1="228" x2="160" y2="252" stroke="#4a5170" stroke-width="2"/><line x1="160" y1="252" x2="184" y2="252" stroke="#4a5170" stroke-width="2"/>
-   <rect x="186" y="238" width="86" height="28" rx="6" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="229" y="257" font-weight="700" fill="#151a2e" text-anchor="middle">SKILL.md</text>
-   <path d="M290 250l10 10 22-24" stroke="#1f8a4c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M30 40h50l10 10h90v40H30z" fill="#38bdf8"/><text x="44" y="78" font-weight="800" fill="#0f172a">.claude</text>
+   <line x1="56" y1="92" x2="56" y2="128" stroke="#64748b" stroke-width="2"/><line x1="56" y1="128" x2="80" y2="128" stroke="#64748b" stroke-width="2"/>
+   <path d="M82 108h50l10 10h90v40H82z" fill="#38bdf8"/><text x="96" y="146" font-weight="800" fill="#0f172a">skills</text>
+   <line x1="108" y1="160" x2="108" y2="196" stroke="#64748b" stroke-width="2"/><line x1="108" y1="196" x2="132" y2="196" stroke="#64748b" stroke-width="2"/>
+   <path d="M134 176h50l10 10h170v40H134z" fill="#2563eb"/><text x="148" y="214" font-weight="800" fill="#fff" class="skn">blog-engine-by-ron</text>
+   <line x1="160" y1="228" x2="160" y2="252" stroke="#64748b" stroke-width="2"/><line x1="160" y1="252" x2="184" y2="252" stroke="#64748b" stroke-width="2"/>
+   <rect x="186" y="238" width="86" height="28" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="229" y="257" font-weight="700" fill="#0f172a" text-anchor="middle">SKILL.md</text>
+   <path d="M290 250l10 10 22-24" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
    </g>
   </svg>
   <figcaption>Susunan yang benar: SKILL.md langsung berada di dalam folder skill.</figcaption>
@@ -282,19 +403,19 @@ footer a{color:#fff}
   <p>Saat bekerja, Claude sering bertanya dulu sebelum menjalankan sesuatu di komputermu: membuat folder, menjalankan riset, menyimpan file. Ini <b>normal dan aman</b>. Claude memang dirancang meminta izin.</p>
   <ul class="sub"><li>Gunakan tombol panah <kbd>↑</kbd> <kbd>↓</kbd> untuk memilih, lalu <kbd>Enter</kbd>.</li><li>Pilih <b>Yes</b> untuk mengizinkan sekali.</li><li>Pilih pilihan <b>"Yes, and don't ask again …"</b> kalau perintah yang sama akan sering muncul (misalnya menjalankan script Blog Engine). Proses jadi lebih lancar.</li><li>Pilih <b>No</b> kalau kamu ragu, lalu tanyakan ke Claude: "itu untuk apa?"</li></ul>
   <p class="note warn">Jangan pernah menempel password, API key, atau token ke kotak chat Claude. Blog Engine selalu memintamu menyimpannya sendiri di komputer (dijelaskan di bagian Pro).</p>
-  <button class="done" type="button" data-step="izin" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="izin" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 240" role="img" aria-label="Contoh pertanyaan izin Claude Code dengan pilihan Yes, Yes and don't ask again, dan No">
-   <rect x="10" y="10" width="380" height="220" rx="14" fill="#141826"/>
+   <rect x="10" y="10" width="380" height="220" rx="14" fill="#0f172a"/>
    <g font-family="JetBrains Mono,monospace" font-size="13">
-   <text x="30" y="44" fill="#f2f4ff">Claude ingin menjalankan:</text>
-   <text x="30" y="68" fill="#9aa3c7">python3 …/doctor.py --install</text>
-   <text x="30" y="102" fill="#f2f4ff">Lanjutkan?</text>
-   <rect x="24" y="114" width="300" height="26" rx="6" fill="#2547d0"/><text x="34" y="132" fill="#fff">› 1. Yes</text>
-   <text x="34" y="162" fill="#f2f4ff">  2. Yes, and don't ask again …</text>
-   <text x="34" y="190" fill="#f2f4ff">  3. No</text></g>
-   <text x="200" y="218" fill="#9aa3c7" font-size="12" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi; kata-katanya bisa sedikit berbeda</text>
+   <text x="30" y="44" fill="#f8fafc">Claude ingin menjalankan:</text>
+   <text x="30" y="68" fill="#94a3b8">python3 …/doctor.py --install</text>
+   <text x="30" y="102" fill="#f8fafc">Lanjutkan?</text>
+   <rect x="24" y="114" width="300" height="26" rx="6" fill="#2563eb"/><text x="34" y="132" fill="#fff">› 1. Yes</text>
+   <text x="34" y="162" fill="#f8fafc">  2. Yes, and don't ask again …</text>
+   <text x="34" y="190" fill="#f8fafc">  3. No</text></g>
+   <text x="200" y="218" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi; kata-katanya bisa sedikit berbeda</text>
   </svg>
   <figcaption>Pilih dengan panah, konfirmasi dengan Enter.</figcaption>
  </figure>
@@ -304,7 +425,7 @@ footer a{color:#fff}
  <div>
   <div class="num"><b>7</b><h2>Setup pertama: kenalkan bisnismu</h2></div>
   <p>Di Claude Code, ketik:</p>
-  <div class="cmd"><code><span class="sk"></span> setup</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code><span class="sk"></span> setup</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Claude akan memandumu seperti wawancara. Kebanyakan sudah ia isi sendiri dari websitemu, kamu tinggal mengecek dan memilih. Urutannya kira-kira:</p>
   <ol class="sub">
    <li><b>Lokasi folder kerja.</b> Jawab saja "pakai bawaan". Semua artikelmu disimpan di folder <span class="k">BlogEngine</span>.</li>
@@ -317,18 +438,18 @@ footer a{color:#fff}
    <li class="onlypro"><span class="pro">Pro</span> Logo & warna, sambungan WordPress, PDF, lalu (opsional) Notion dan Google Docs. Lihat bagian <a href="#pro">Fitur Pro</a>.</li>
   </ol>
   <p>Tidak ada jawaban yang permanen. Ketik <span class="k"><span class="sk"></span> setup</span> lagi kapan saja untuk mengubah satu bagian.</p>
-  <button class="done" type="button" data-step="setup" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="setup" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 290" role="img" aria-label="Contoh percakapan setup: Claude menebak data dari website, kamu tinggal memilih">
    <g font-family="Plus Jakarta Sans,sans-serif" font-size="13">
-   <rect x="16" y="16" width="300" height="62" rx="14" fill="#fff" stroke="#c9d4ff" stroke-width="2"/>
-   <text x="30" y="40" fill="#151a2e" font-weight="700">Claude:</text><text x="30" y="62" fill="#151a2e">Dari websitemu, sapaannya "kamu". Benar?</text>
-   <rect x="16" y="88" width="110" height="34" rx="10" fill="#ffcf3f"/><text x="71" y="110" text-anchor="middle" font-weight="800" fill="#151a2e">Ya, kamu</text>
-   <rect x="134" y="88" width="110" height="34" rx="10" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="189" y="110" text-anchor="middle" fill="#151a2e">Pakai Anda</text>
-   <rect x="16" y="144" width="320" height="62" rx="14" fill="#fff" stroke="#c9d4ff" stroke-width="2"/>
-   <text x="30" y="168" fill="#151a2e" font-weight="700">Claude:</text><text x="30" y="190" fill="#151a2e">Keunggulan apa saja yang boleh disebut?</text>
-   <rect x="84" y="220" width="300" height="52" rx="14" fill="#2547d0"/>
+   <rect x="16" y="16" width="300" height="62" rx="14" fill="#fff" stroke="#bfdbfe" stroke-width="2"/>
+   <text x="30" y="40" fill="#0f172a" font-weight="700">Claude:</text><text x="30" y="62" fill="#0f172a">Dari websitemu, sapaannya "kamu". Benar?</text>
+   <rect x="16" y="88" width="110" height="34" rx="10" fill="#38bdf8"/><text x="71" y="110" text-anchor="middle" font-weight="800" fill="#0f172a">Ya, kamu</text>
+   <rect x="134" y="88" width="110" height="34" rx="10" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="189" y="110" text-anchor="middle" fill="#0f172a">Pakai Anda</text>
+   <rect x="16" y="144" width="320" height="62" rx="14" fill="#fff" stroke="#bfdbfe" stroke-width="2"/>
+   <text x="30" y="168" fill="#0f172a" font-weight="700">Claude:</text><text x="30" y="190" fill="#0f172a">Keunggulan apa saja yang boleh disebut?</text>
+   <rect x="84" y="220" width="300" height="52" rx="14" fill="#2563eb"/>
    <text x="100" y="242" fill="#fff" font-weight="700">Kamu:</text><text x="100" y="262" fill="#fff">Kelas maks 10 orang, ada garansi ulang</text>
    </g>
   </svg>
@@ -341,24 +462,24 @@ footer a{color:#fff}
   <div class="num"><b>8</b><h2>Buat artikel pertamamu</h2></div>
   <p>Pilih salah satu:</p>
   <p><b>Topik dipilihkan otomatis</b> dari bank topik:</p>
-  <div class="cmd"><code><span class="sk"></span></code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code><span class="sk"></span></code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p><b>Topik pilihanmu sendiri</b>:</p>
-  <div class="cmd"><code><span class="sk"></span> cara mengatasi gugup saat presentasi</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code><span class="sk"></span> cara mengatasi gugup saat presentasi</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Lalu biarkan Claude bekerja. Satu artikel butuh waktu, bisa setengah jam atau lebih, karena Claude benar-benar meriset: kata kunci Google, pertanyaan orang, komentar YouTube atau forum, sumber terpercaya, lalu menulis, diperiksa, dan diperbaiki. Sesekali lihat layarnya untuk menjawab pertanyaan izin.</p>
   <p>Di akhir, Claude memberi <b>laporan</b>: judul, skor kualitas, dan lokasi file.</p>
   <p class="note">Kalau topikmu ternyata sudah pernah kamu tulis, Claude tidak membuat artikel kembar. Ia akan menyarankan memperbarui artikel lama (mode <i>upgrade</i>) supaya Google tidak bingung.</p>
-  <button class="done" type="button" data-step="artikel" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="artikel" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 270" role="img" aria-label="Isi folder BlogEngine: folder articles berisi file artikel, file pratinjau WordPress, dan file isian">
    <g font-family="Plus Jakarta Sans,sans-serif" font-size="13">
-   <path d="M20 20h56l10 10h110v40H20z" fill="#ffcf3f"/><text x="34" y="58" font-weight="800" fill="#151a2e">BlogEngine</text>
-   <line x1="46" y1="72" x2="46" y2="110" stroke="#4a5170" stroke-width="2"/><line x1="46" y1="110" x2="70" y2="110" stroke="#4a5170" stroke-width="2"/>
-   <path d="M72 90h50l10 10h80v40H72z" fill="#ffcf3f"/><text x="86" y="128" font-weight="800" fill="#151a2e">articles</text>
-   <line x1="98" y1="142" x2="98" y2="246" stroke="#4a5170" stroke-width="2"/>
-   <g fill="#151a2e"><line x1="98" y1="166" x2="118" y2="166" stroke="#4a5170" stroke-width="2"/><rect x="120" y="152" width="262" height="28" rx="6" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="132" y="171">Judul Artikel.md</text><text x="372" y="171" text-anchor="end" fill="#4a5170">naskah</text>
-   <line x1="98" y1="206" x2="118" y2="206" stroke="#4a5170" stroke-width="2"/><rect x="120" y="192" width="262" height="28" rx="6" fill="#fff" stroke="#2547d0" stroke-width="2"/><text x="132" y="211">….wordpress.html</text><text x="372" y="211" text-anchor="end" fill="#2547d0" font-weight="700">buka ini</text>
-   <line x1="98" y1="246" x2="118" y2="246" stroke="#4a5170" stroke-width="2"/><rect x="120" y="232" width="262" height="28" rx="6" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="132" y="251">….wordpress.md</text><text x="372" y="251" text-anchor="end" fill="#4a5170">isian SEO</text></g>
+   <path d="M20 20h56l10 10h110v40H20z" fill="#38bdf8"/><text x="34" y="58" font-weight="800" fill="#0f172a">BlogEngine</text>
+   <line x1="46" y1="72" x2="46" y2="110" stroke="#64748b" stroke-width="2"/><line x1="46" y1="110" x2="70" y2="110" stroke="#64748b" stroke-width="2"/>
+   <path d="M72 90h50l10 10h80v40H72z" fill="#38bdf8"/><text x="86" y="128" font-weight="800" fill="#0f172a">articles</text>
+   <line x1="98" y1="142" x2="98" y2="246" stroke="#64748b" stroke-width="2"/>
+   <g fill="#0f172a"><line x1="98" y1="166" x2="118" y2="166" stroke="#64748b" stroke-width="2"/><rect x="120" y="152" width="262" height="28" rx="6" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="132" y="171">Judul Artikel.md</text><text x="372" y="171" text-anchor="end" fill="#64748b">naskah</text>
+   <line x1="98" y1="206" x2="118" y2="206" stroke="#64748b" stroke-width="2"/><rect x="120" y="192" width="262" height="28" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="132" y="211">….wordpress.html</text><text x="372" y="211" text-anchor="end" fill="#2563eb" font-weight="700">buka ini</text>
+   <line x1="98" y1="246" x2="118" y2="246" stroke="#64748b" stroke-width="2"/><rect x="120" y="232" width="262" height="28" rx="6" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="132" y="251">….wordpress.md</text><text x="372" y="251" text-anchor="end" fill="#64748b">isian SEO</text></g>
    </g>
   </svg>
   <figcaption>Hasil setiap artikel: naskah, halaman pratinjau dengan tombol salin, dan daftar isian.</figcaption>
@@ -379,24 +500,24 @@ footer a{color:#fff}
   </ol>
   <p>Bukan pengguna WordPress? Salin isi file <b>.md</b> ke CMS-mu tanpa bagian paling atas (di antara dua garis <span class="k">---</span>).</p>
   <h3>Setelah tayang, satu kebiasaan penting</h3>
-  <div class="cmd"><code><span class="sk"></span> refresh</code><button class="copy" type="button">Salin</button></div>
+  <div class="cmd"><code><span class="sk"></span> refresh</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div>
   <p>Perintah ini memperbarui daftar artikelmu, supaya artikel berikutnya bisa menautkan ke artikel ini dan tidak menulis topik yang sama.</p>
-  <button class="done" type="button" data-step="terbit" aria-pressed="false">Tandai selesai</button>
+  <button class="done btn btn--secondary" type="button" data-step="terbit" aria-pressed="false">Tandai selesai</button>
  </div>
  <figure class="art">
   <svg viewBox="0 0 400 270" role="img" aria-label="Dari halaman pratinjau, tombol Salin artikel ditekan, lalu ditempel ke editor WordPress">
-   <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2547d0"/></marker></defs>
+   <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>
    <g font-family="Plus Jakarta Sans,sans-serif" font-size="12">
-   <rect x="12" y="20" width="170" height="210" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><rect x="12" y="20" width="170" height="24" rx="12" fill="#dfe6ff"/>
-   <text x="24" y="37" fill="#4a5170">pratinjau</text>
-   <rect x="26" y="56" width="140" height="10" rx="4" fill="#2547d0"/><rect x="26" y="74" width="120" height="6" rx="3" fill="#c9d4ff"/><rect x="26" y="86" width="132" height="6" rx="3" fill="#c9d4ff"/><rect x="26" y="98" width="100" height="6" rx="3" fill="#c9d4ff"/>
-   <rect x="26" y="176" width="120" height="36" rx="10" fill="#ffcf3f"/><text x="86" y="199" text-anchor="middle" font-weight="800" fill="#151a2e">Salin artikel</text>
-   <line x1="186" y1="194" x2="218" y2="194" stroke="#2547d0" stroke-width="3" marker-end="url(#ar2)"/>
-   <rect x="222" y="20" width="166" height="210" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><rect x="222" y="20" width="166" height="24" rx="12" fill="#1d2327"/>
+   <rect x="12" y="20" width="170" height="210" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><rect x="12" y="20" width="170" height="24" rx="12" fill="#dbeafe"/>
+   <text x="24" y="37" fill="#64748b">pratinjau</text>
+   <rect x="26" y="56" width="140" height="10" rx="4" fill="#2563eb"/><rect x="26" y="74" width="120" height="6" rx="3" fill="#bfdbfe"/><rect x="26" y="86" width="132" height="6" rx="3" fill="#bfdbfe"/><rect x="26" y="98" width="100" height="6" rx="3" fill="#bfdbfe"/>
+   <rect x="26" y="176" width="120" height="36" rx="10" fill="#38bdf8"/><text x="86" y="199" text-anchor="middle" font-weight="800" fill="#0f172a">Salin artikel</text>
+   <line x1="186" y1="194" x2="218" y2="194" stroke="#2563eb" stroke-width="3" marker-end="url(#ar2)"/>
+   <rect x="222" y="20" width="166" height="210" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><rect x="222" y="20" width="166" height="24" rx="12" fill="#1d2327"/>
    <text x="234" y="37" fill="#fff">WordPress</text>
-   <text x="236" y="70" fill="#151a2e" font-weight="800" font-size="13">Judul artikel</text>
-   <rect x="236" y="84" width="138" height="120" rx="8" fill="#eaf0ff" stroke="#2547d0" stroke-dasharray="5 4" stroke-width="2"/>
-   <text x="305" y="148" text-anchor="middle" fill="#2547d0" font-weight="700">tempel di sini</text>
+   <text x="236" y="70" fill="#0f172a" font-weight="800" font-size="13">Judul artikel</text>
+   <rect x="236" y="84" width="138" height="120" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="5 4" stroke-width="2"/>
+   <text x="305" y="148" text-anchor="middle" fill="#2563eb" font-weight="700">tempel di sini</text>
    <rect x="306" y="210" width="68" height="14" rx="4" fill="#2271b1"/><text x="340" y="221" text-anchor="middle" fill="#fff" font-size="10">Publish</text>
    </g>
   </svg>
@@ -412,20 +533,20 @@ footer a{color:#fff}
    <svg viewBox="0 0 760 220" role="img" aria-label="Satu artikel dari Blog Engine Pro dikirim ke empat tujuan: WordPress sebagai draft, PDF cheatsheet, halaman Notion, dan Google Doc">
     <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
     <g font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
-    <rect x="300" y="12" width="160" height="62" rx="14" fill="#2547d0"/><text x="380" y="40" fill="#fff" font-size="18" font-weight="800">1 artikel</text><text x="380" y="60" fill="#c9d4ff" font-size="14">+ gambar berlisensi</text>
+    <rect x="300" y="12" width="160" height="62" rx="14" fill="#2563eb"/><text x="380" y="40" fill="#fff" font-size="18" font-weight="800">1 artikel</text><text x="380" y="60" fill="#bfdbfe" font-size="14">+ gambar berlisensi</text>
     <g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M340 76C250 110 120 110 95 140" marker-end="url(#ar3)"/><path d="M365 76C330 110 300 120 285 140" marker-end="url(#ar3)"/><path d="M395 76C430 110 460 120 475 140" marker-end="url(#ar3)"/><path d="M420 76C510 110 640 110 665 140" marker-end="url(#ar3)"/></g>
-    <g font-size="17" font-weight="800" fill="#151a2e">
-    <rect x="20" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="95" y="172">WordPress</text><text x="95" y="192" font-size="14" font-weight="400" fill="#4a5170">masuk sebagai Draft</text>
-    <rect x="210" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="285" y="172">PDF cheatsheet</text><text x="285" y="192" font-size="14" font-weight="400" fill="#4a5170">tombol unduh di artikel</text>
-    <rect x="400" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="475" y="172">Notion</text><text x="475" y="192" font-size="14" font-weight="400" fill="#4a5170">opsional</text>
-    <rect x="590" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><text x="665" y="172">Google Docs</text><text x="665" y="192" font-size="14" font-weight="400" fill="#4a5170">opsional</text></g>
+    <g font-size="17" font-weight="800" fill="#0f172a">
+    <rect x="20" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="95" y="172">WordPress</text><text x="95" y="192" font-size="14" font-weight="400" fill="#64748b">masuk sebagai Draft</text>
+    <rect x="210" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="285" y="172">PDF cheatsheet</text><text x="285" y="192" font-size="14" font-weight="400" fill="#64748b">tombol unduh di artikel</text>
+    <rect x="400" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="475" y="172">Notion</text><text x="475" y="192" font-size="14" font-weight="400" fill="#64748b">opsional</text>
+    <rect x="590" y="144" width="150" height="62" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="2"/><text x="665" y="172">Google Docs</text><text x="665" y="192" font-size="14" font-weight="400" fill="#64748b">opsional</text></g>
     </g>
    </svg>
   </figure>
   <div class="grid2">
    <div class="card"><h3>Kirim otomatis ke WordPress</h3><ol class="sub"><li>WordPress → <b>Users → Profile</b> → bagian <b>Application Passwords</b> → nama <i>Blog Engine</i> → <b>Add New</b>. Salin password yang muncul.</li><li>Simpan di komputer (bukan di chat). Tempel di Terminal biasa, ganti isi tanda kutip dengan milikmu:</li></ol>
-    <div class="mac"><div class="cmd"><code>echo 'export WP_USERNAME="username-wordpress"' &gt;&gt; ~/.zshrc &amp;&amp; echo 'export WP_APP_PASSWORD="xxxx xxxx xxxx xxxx xxxx xxxx"' &gt;&gt; ~/.zshrc</code><button class="copy" type="button">Salin</button></div></div>
-    <div class="win"><div class="cmd"><code>setx WP_USERNAME "username-wordpress"; setx WP_APP_PASSWORD "xxxx xxxx xxxx xxxx xxxx xxxx"</code><button class="copy" type="button">Salin</button></div></div>
+    <div class="mac"><div class="cmd"><code>echo 'export WP_USERNAME="username-wordpress"' &gt;&gt; ~/.zshrc &amp;&amp; echo 'export WP_APP_PASSWORD="xxxx xxxx xxxx xxxx xxxx xxxx"' &gt;&gt; ~/.zshrc</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div></div>
+    <div class="win"><div class="cmd"><code>setx WP_USERNAME "username-wordpress"; setx WP_APP_PASSWORD "xxxx xxxx xxxx xxxx xxxx xxxx"</code><button class="copy btn btn--primary btn--sm" type="button">Salin</button></div></div>
     <p>Tutup dan buka lagi Terminal, jalankan <span class="k">claude</span>, lalu tes dengan <span class="k">/blog-pro-engine-by-ron wp-check</span>. Artikel selalu masuk sebagai <b>Draft</b>, tidak langsung tayang, kecuali kamu sendiri mengubahnya.</p>
     <p>Pakai Yoast atau Rank Math? Pasang plugin kecil <b>Blog Engine SEO Bridge</b> (file .zip di folder skill: <i>wordpress-plugin</i>) lewat <b>Plugins → Add New → Upload Plugin</b>, supaya kolom SEO ikut terisi.</p></div>
    <div class="card"><h3>Gambar otomatis</h3><p>Setiap artikel diberi gambar utama dan gambar di beberapa subjudul, dari foto gratis berlisensi (dengan kredit) atau cover bergaya brand. Taruh logomu di <span class="k">BlogEngine/assets/logo.png</span>.</p><p>Opsional, supaya pilihan foto lebih banyak: buat key gratis di <a href="https://www.pexels.com/api/">Pexels</a> dan <a href="https://pixabay.com/api/docs/">Pixabay</a>, simpan dengan cara yang sama seperti password WordPress di atas, dengan nama <span class="k">PEXELS_API_KEY</span> dan <span class="k">PIXABAY_API_KEY</span>.</p><p>Foto tim atau kegiatanmu sendiri? Taruh di <span class="k">BlogEngine/photos</span>, lalu minta Claude membuatkan daftar keterangannya.</p></div>
@@ -506,6 +627,7 @@ footer a{color:#fff}
  <div class="wrap">
   <p><b>Blog Engine by Ron</b>. Selamat menulis! Artikel dari Blog Engine sudah diriset dan diperiksa, tapi tetap baca sekali sebelum menekan Publish: kamu yang paling kenal bisnismu.</p>
   <p>Tampilan Claude Code di gambar adalah ilustrasi dan bisa sedikit berbeda dengan versi terbaru.</p>
+  <div class="links"><a class="btn btn--inverse btn--sm" href="https://www.ashrovy.com/">Kembali ke ashrovy.com</a><a class="btn btn--secondary btn--sm" href="https://www.ashrovy.com/skills/ai-blog-automation/#cara-beli">Halaman skill &amp; cara beli</a><a class="btn btn--secondary btn--sm" href="https://chat.whatsapp.com/F8PwtZvFL821wdGabiQvbE" target="_blank" rel="noopener noreferrer">Grup WhatsApp<span class="visually-hidden"> (membuka tab baru)</span></a></div>
  </div>
 </footer>
 
@@ -526,6 +648,7 @@ const apply=()=>{
  let n=0;document.querySelectorAll(".done").forEach(b=>{const on=!!st.done[b.dataset.step];if(on)n++;b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ Selesai":"Tandai selesai"});
  const total=document.querySelectorAll(".done").length;
  document.getElementById("prog").textContent=n+" dari "+total+" langkah selesai";
+ const f=document.getElementById("progFill");if(f)f.style.width=(total?n/total*100:0)+"%";
 };
 document.getElementById("segPkg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.pkg=b.dataset.v;save();apply()}});
 document.getElementById("segOs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.os=b.dataset.v;save();apply()}});
@@ -538,6 +661,10 @@ document.addEventListener("click",e=>{
   try{navigator.clipboard.writeText(t).then(ok,()=>{c.textContent="Pilih manual"})}catch(err){c.textContent="Pilih manual"}}
 });
 apply();
+const tt=document.getElementById("themeToggle");
+const syncTheme=()=>{const d=document.documentElement.dataset.theme==="dark";tt.setAttribute("aria-label",d?"Ganti ke mode terang":"Ganti ke mode gelap")};
+tt.addEventListener("click",()=>{const r=document.documentElement;const d=r.dataset.theme!=="dark";if(d)r.dataset.theme="dark";else delete r.dataset.theme;try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}syncTheme()});
+syncTheme();
 }
 </script>
 </body>
